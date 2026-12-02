@@ -2,13 +2,17 @@ package com.example.ecorecicla.mobile.navigation
 
 import android.app.Application
 import android.content.Context
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,11 +40,7 @@ import kotlin.random.Random
 // ECORECICLA MOBILE
 // ARCHIVO: AppNavigation.kt
 // RESPONSABILIDAD: Navegación y gestión de sesión.
-// ARQUITECTURA: MVVM.
-// PATRONES: Observer, Repository y State Hoisting.
 // ======================================================
-
-// Estado observable de la sesión.
 
 data class SesionUiState(
     val usuario: UsuarioLocal? = null,
@@ -80,8 +80,7 @@ class SesionViewModel(
         restaurarSesion()
     }
 
-    // Seleccionar una ilustración diferente a la anterior.
-
+    // Seleccionar una ilustración diferente.
     private fun seleccionarVariante(
         clave: String
     ): Int {
@@ -100,10 +99,7 @@ class SesionViewModel(
         return nueva
     }
 
-    // ==================================================
-    // RECUPERAR SESIÓN AUTOMÁTICAMENTE
-    // ==================================================
-
+    // Recuperar sesión automáticamente.
     fun restaurarSesion() {
 
         if (
@@ -157,10 +153,7 @@ class SesionViewModel(
         }
     }
 
-    // ==================================================
-    // INICIO DE SESIÓN MANUAL
-    // ==================================================
-
+    // Inicio de sesión manual.
     fun iniciarSesion(usuario: UsuarioLocal) {
 
         if (
@@ -190,11 +183,7 @@ class SesionViewModel(
         }
     }
 
-    // ==================================================
-    // CERRAR SESIÓN
-    // No elimina puntos, reciclajes ni recompensas.
-    // ==================================================
-
+    // Cerrar sesión sin eliminar información.
     fun cerrarSesion() {
 
         val actual = _estado.value
@@ -225,8 +214,6 @@ class SesionViewModel(
 
                 if (eliminada) {
 
-                    // Mostrar despedida personalizada.
-
                     if (teniaUsuario) {
 
                         val variante =
@@ -244,8 +231,6 @@ class SesionViewModel(
 
                         delay(DURACION_DESPEDIDA)
                     }
-
-                    // Regresar al inicio de sesión.
 
                     _estado.value = SesionUiState(
                         usuario = null,
@@ -278,8 +263,6 @@ class SesionViewModel(
             }
         }
     }
-
-    // Limpiar mensajes de error.
 
     fun limpiarError() {
 
@@ -314,10 +297,7 @@ fun AppNavigation() {
 
     val usuario = sesion.usuario
 
-    // ==================================================
-    // BIENVENIDA ANIMADA
-    // ==================================================
-
+    // Bienvenida animada.
     if (sesion.verificando) {
 
         WelcomeScreen(
@@ -328,10 +308,7 @@ fun AppNavigation() {
         return
     }
 
-    // ==================================================
-    // DESPEDIDA ANIMADA
-    // ==================================================
-
+    // Despedida animada.
     if (sesion.mostrandoDespedida) {
 
         FarewellScreen(
@@ -342,10 +319,7 @@ fun AppNavigation() {
         return
     }
 
-    // ==================================================
-    // ERROR AL RECUPERAR SESIÓN
-    // ==================================================
-
+    // Error al recuperar sesión.
     if (usuario == null && sesion.error != null) {
 
         Box(
@@ -358,9 +332,7 @@ fun AppNavigation() {
         ) {
 
             EcoErrorDialog(
-
                 titulo = "No pudimos recuperar tu sesión",
-
                 mensaje = sesion.error.orEmpty(),
 
                 onDismiss = {
@@ -376,13 +348,11 @@ fun AppNavigation() {
         return
     }
 
-    // ==================================================
-    // NAVEGACIÓN INDEPENDIENTE PARA CADA USUARIO
-    // ==================================================
-
+    // Navegación independiente para cada usuario.
     key(usuario?.id) {
 
-        val navController = rememberNavController()
+        val navController =
+            rememberNavController()
 
         val entradaActual by
         navController.currentBackStackEntryAsState()
@@ -390,8 +360,7 @@ fun AppNavigation() {
         val rutaActual =
             entradaActual?.destination?.route
 
-        // Identificar la pestaña activa.
-
+        // Identificar pestaña activa.
         val pestanaActual = when (rutaActual) {
 
             Routes.Dashboard.route ->
@@ -413,8 +382,7 @@ fun AppNavigation() {
             else -> null
         }
 
-        // Navegación hacia pantallas secundarias.
-
+        // Navegar hacia una pantalla secundaria.
         fun navegar(ruta: String) {
 
             if (
@@ -422,13 +390,11 @@ fun AppNavigation() {
             ) return
 
             navController.navigate(ruta) {
-
                 launchSingleTop = true
             }
         }
 
-        // Regresar al dashboard sin duplicarlo.
-
+        // Regresar al dashboard.
         fun volverInicio() {
 
             if (
@@ -449,8 +415,6 @@ fun AppNavigation() {
         }
 
         // Navegar entre pestañas principales.
-        // Evita acumular pantallas innecesarias.
-
         fun navegarPestana(tab: EcoTab) {
 
             val destino = when (tab) {
@@ -486,13 +450,8 @@ fun AppNavigation() {
             }
         }
 
-        // ==================================================
-        // CONTROL DE VISIBILIDAD DE LA BARRA INFERIOR
-        //
-        // El dashboard conserva temporalmente su barra
-        // original para evitar mostrar dos barras.
-        // ==================================================
-
+        // Ocultar barra inferior en el portal web,
+        // autenticación y dashboard.
         val mostrarBarra =
             usuario != null &&
                     pestanaActual != null &&
@@ -500,7 +459,6 @@ fun AppNavigation() {
                     !sesion.cerrandoSesion
 
         Scaffold(
-
             containerColor =
                 MaterialTheme.colorScheme.background,
 
@@ -514,11 +472,9 @@ fun AppNavigation() {
                     pestanaActual?.let { tab ->
 
                         EcoBottomBar(
-
                             selectedTab = tab,
 
                             onTabSelected = { nueva ->
-
                                 navegarPestana(nueva)
                             }
                         )
@@ -529,7 +485,6 @@ fun AppNavigation() {
         ) { paddingPrincipal ->
 
             NavHost(
-
                 navController = navController,
 
                 startDestination =
@@ -542,7 +497,6 @@ fun AppNavigation() {
                     .fillMaxSize()
                     .padding(paddingPrincipal)
                     .consumeWindowInsets(paddingPrincipal)
-
             ) {
 
                 // ======================================
@@ -609,11 +563,9 @@ fun AppNavigation() {
                     }
 
                     LoginScreen(
-
                         authViewModel = authViewModel,
 
                         onRegister = {
-
                             navegar(Routes.Register.route)
                         }
                     )
@@ -621,13 +573,10 @@ fun AppNavigation() {
                     errorCuenta?.let { error ->
 
                         EcoErrorDialog(
-
                             titulo = "Inicio de sesión",
-
                             mensaje = error,
 
                             onDismiss = {
-
                                 errorCuenta = null
                             }
                         )
@@ -655,18 +604,16 @@ fun AppNavigation() {
                     }
 
                     RegisterScreen(
-
                         registerViewModel = registerViewModel,
 
                         onLoginClick = {
-
                             navController.popBackStack()
                         }
                     )
                 }
 
                 // ======================================
-                // DASHBOARD PRINCIPAL
+                // DASHBOARD
                 // ======================================
 
                 composable(Routes.Dashboard.route) {
@@ -699,21 +646,16 @@ fun AppNavigation() {
                         }
 
                         var error by remember {
-
                             mutableStateOf<String?>(null)
                         }
 
                         var reintento by remember {
-
                             mutableIntStateOf(0)
                         }
 
                         var confirmarSalida by remember {
-
                             mutableStateOf(false)
                         }
-
-                        // Consultar estadísticas reales de SQLite.
 
                         LaunchedEffect(cuenta.id, reintento) {
 
@@ -745,21 +687,17 @@ fun AppNavigation() {
                             error != null -> {
 
                                 EcoErrorDialog(
-
                                     titulo =
                                         "No pudimos cargar tus datos",
 
                                     mensaje = error.orEmpty(),
 
                                     onDismiss = {
-
                                         error = null
-
                                         confirmarSalida = true
                                     },
 
                                     onReintentar = {
-
                                         reintento++
                                     }
                                 )
@@ -770,7 +708,6 @@ fun AppNavigation() {
                                 if (!confirmarSalida) {
 
                                     EcoCargandoDialog(
-
                                         titulo =
                                             "Preparando tu espacio",
 
@@ -783,60 +720,49 @@ fun AppNavigation() {
                             else -> {
 
                                 DashboardScreen(
-
                                     nombreUsuario = cuenta.nombre,
-
                                     puntos = datos.puntos,
-
                                     kilogramos = datos.kilogramos,
-
                                     reciclajes = datos.reciclajes,
 
                                     onRecyclingClick = {
-
                                         navegarPestana(
                                             EcoTab.RECICLAR
                                         )
                                     },
 
                                     onRewardsClick = {
-
                                         navegarPestana(
                                             EcoTab.PREMIOS
                                         )
                                     },
 
                                     onPointsClick = {
-
                                         navegarPestana(
                                             EcoTab.HISTORIAL
                                         )
                                     },
 
                                     onHistoryClick = {
-
                                         navegarPestana(
                                             EcoTab.HISTORIAL
                                         )
                                     },
 
                                     onProfileClick = {
-
                                         navegarPestana(
                                             EcoTab.PERFIL
                                         )
                                     },
 
                                     onMyRewardsClick = {
-                                        navegar(Routes.MyRewards.route)
+                                        navegar(
+                                            Routes.MyRewards.route
+                                        )
                                     }
-
                                 )
                             }
                         }
-
-                        // Permitir cerrar sesión si ocurre
-                        // un error al cargar el dashboard.
 
                         if (
                             confirmarSalida &&
@@ -844,20 +770,15 @@ fun AppNavigation() {
                         ) {
 
                             EcoCerrarSesionDialog(
-
                                 nombre = cuenta.nombre,
 
                                 onCancelar = {
-
                                     confirmarSalida = false
-
                                     reintento++
                                 },
 
                                 onConfirmar = {
-
                                     confirmarSalida = false
-
                                     sesionViewModel.cerrarSesion()
                                 }
                             )
@@ -866,7 +787,7 @@ fun AppNavigation() {
                 }
 
                 // ======================================
-                // REGISTRAR RECICLAJE
+                // RECICLAJE
                 // ======================================
 
                 composable(Routes.Recycling.route) {
@@ -874,11 +795,9 @@ fun AppNavigation() {
                     usuario?.let { cuenta ->
 
                         RecyclingScreen(
-
                             usuarioId = cuenta.id,
 
                             onBackClick = {
-
                                 volverInicio()
                             }
                         )
@@ -886,7 +805,7 @@ fun AppNavigation() {
                 }
 
                 // ======================================
-                // CATÁLOGO DE RECOMPENSAS
+                // RECOMPENSAS
                 // ======================================
 
                 composable(Routes.Rewards.route) {
@@ -894,16 +813,13 @@ fun AppNavigation() {
                     usuario?.let { cuenta ->
 
                         RewardsScreen(
-
                             usuarioId = cuenta.id,
 
                             onBackClick = {
-
                                 volverInicio()
                             },
 
                             onMyRewardsClick = {
-
                                 navegar(
                                     Routes.MyRewards.route
                                 )
@@ -914,7 +830,6 @@ fun AppNavigation() {
 
                 // ======================================
                 // MIS PREMIOS
-                // Códigos ECO# y reclamaciones físicas.
                 // ======================================
 
                 composable(Routes.MyRewards.route) {
@@ -922,7 +837,6 @@ fun AppNavigation() {
                     usuario?.let { cuenta ->
 
                         MyRewardsScreen(
-
                             usuarioId = cuenta.id,
 
                             onBackClick = {
@@ -953,7 +867,7 @@ fun AppNavigation() {
                 }
 
                 // ======================================
-                // HISTORIAL DE MOVIMIENTOS
+                // HISTORIAL
                 // ======================================
 
                 composable(Routes.History.route) {
@@ -961,16 +875,13 @@ fun AppNavigation() {
                     usuario?.let { cuenta ->
 
                         HistoryScreen(
-
                             usuarioId = cuenta.id,
 
                             onBackClick = {
-
                                 volverInicio()
                             },
 
                             onMyRewardsClick = {
-
                                 navegar(
                                     Routes.MyRewards.route
                                 )
@@ -980,7 +891,7 @@ fun AppNavigation() {
                 }
 
                 // ======================================
-                // NUEVO PERFIL INDEPENDIENTE
+                // PERFIL
                 // ======================================
 
                 composable(Routes.Profile.route) {
@@ -995,17 +906,12 @@ fun AppNavigation() {
                         }
 
                         var error by remember {
-
                             mutableStateOf<String?>(null)
                         }
 
                         var reintento by remember {
-
                             mutableIntStateOf(0)
                         }
-
-                        // Consultar información actualizada.
-                        // No utilizar estadísticas inventadas.
 
                         LaunchedEffect(cuenta.id, reintento) {
 
@@ -1037,35 +943,21 @@ fun AppNavigation() {
                             error != null -> {
 
                                 Box(
-
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(
-                                            MaterialTheme
-                                                .colorScheme
-                                                .background
-                                        ),
-
-                                    contentAlignment =
-                                        Alignment.Center
-
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
                                 ) {
 
                                     EcoErrorDialog(
-
                                         titulo =
                                             "No pudimos cargar tu perfil",
 
-                                        mensaje =
-                                            error.orEmpty(),
+                                        mensaje = error.orEmpty(),
 
                                         onDismiss = {
-
                                             volverInicio()
                                         },
 
                                         onReintentar = {
-
                                             reintento++
                                         }
                                     )
@@ -1075,22 +967,11 @@ fun AppNavigation() {
                             estadisticas == null -> {
 
                                 Box(
-
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(
-                                            MaterialTheme
-                                                .colorScheme
-                                                .background
-                                        ),
-
-                                    contentAlignment =
-                                        Alignment.Center
-
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
                                 ) {
 
                                     EcoCargandoDialog(
-
                                         titulo =
                                             "Consultando tu perfil",
 
@@ -1102,63 +983,88 @@ fun AppNavigation() {
 
                             else -> {
 
-                                // Nuevo perfil profesional.
-
                                 ProfileScreen(
-
-                                    nombreUsuario =
-                                        cuenta.nombre,
-
-                                    correo =
-                                        cuenta.correo,
-
-                                    puntos =
-                                        estadisticas.puntos,
-
-                                    reciclajes =
-                                        estadisticas.reciclajes,
-
-                                    kilogramos =
-                                        estadisticas.kilogramos,
+                                    nombreUsuario = cuenta.nombre,
+                                    correo = cuenta.correo,
+                                    puntos = estadisticas.puntos,
+                                    reciclajes = estadisticas.reciclajes,
+                                    kilogramos = estadisticas.kilogramos,
 
                                     onBackClick = {
-
                                         volverInicio()
                                     },
 
                                     onMyRewardsClick = {
-
                                         navegar(
                                             Routes.MyRewards.route
                                         )
                                     },
 
                                     onHistoryClick = {
-
                                         navegarPestana(
                                             EcoTab.HISTORIAL
                                         )
                                     },
 
                                     onRewardsClick = {
-
                                         navegarPestana(
                                             EcoTab.PREMIOS
                                         )
                                     },
 
                                     onRecyclingClick = {
-
                                         navegarPestana(
                                             EcoTab.RECICLAR
                                         )
                                     },
 
                                     onLogoutClick = {
-
                                         sesionViewModel.cerrarSesion()
+                                    },
+
+                                    // NUEVA NAVEGACIÓN WEB.
+                                    onPortalWebClick = {
+                                        navegar(
+                                            Routes.PortalWeb.route
+                                        )
                                     }
                                 )
+                            }
+                        }
+                    }
+                }
+
+                // ======================================
+                // NUEVO MÓDULO WEB
+                // ======================================
+
+                composable(Routes.PortalWeb.route) {
+
+                    if (usuario != null) {
+
+                        PortalWebScreen(
+                            onBackClick = {
+                                if (!navController.popBackStack()) {
+                                    navegarPestana(
+                                        EcoTab.PERFIL
+                                    )
+                                }
+                            }
+                        )
+
+                    } else {
+
+                        LaunchedEffect(Unit) {
+
+                            navController.navigate(
+                                Routes.Login.route
+                            ) {
+
+                                popUpTo(navController.graph.id) {
+                                    inclusive = true
+                                }
+
+                                launchSingleTop = true
                             }
                         }
                     }
@@ -1167,22 +1073,17 @@ fun AppNavigation() {
         }
     }
 
-    // ==================================================
-    // ESTADOS GLOBALES DE CIERRE DE SESIÓN
-    // ==================================================
+    // ==============================================
+    // ESTADOS GLOBALES
+    // ==============================================
 
     if (sesion.cerrandoSesion) {
 
         EcoCargandoDialog(
-
             titulo = "Cerrando tu sesión",
-
-            mensaje =
-                "Estamos protegiendo tu información."
+            mensaje = "Estamos protegiendo tu información."
         )
     }
-
-    // Error durante el cierre de sesión.
 
     if (
         usuario != null &&
@@ -1191,22 +1092,150 @@ fun AppNavigation() {
     ) {
 
         EcoErrorDialog(
-
-            titulo =
-                "No pudimos cerrar tu sesión",
-
-            mensaje =
-                sesion.error.orEmpty(),
+            titulo = "No pudimos cerrar tu sesión",
+            mensaje = sesion.error.orEmpty(),
 
             onDismiss = {
-
                 sesionViewModel.limpiarError()
             },
 
             onReintentar = {
-
                 sesionViewModel.cerrarSesion()
             }
+        )
+    }
+}
+
+// ======================================================
+// PORTAL WEB INTEGRADO
+// AndroidView + WebView + HTML local.
+// ======================================================
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PortalIntegradoEcoScreen(
+    onBackClick: () -> Unit
+) {
+
+    val context = LocalContext.current
+
+    val verde = Color(0xFF166534)
+
+    val direccionLocal =
+        "file:///android_asset/portal_movil.html"
+
+    val webView = remember(context) {
+
+        WebView(context).apply {
+
+            // Permitir JavaScript para los controles HTML.
+            settings.javaScriptEnabled = true
+
+            settings.domStorageEnabled = true
+
+            // Evitar acceso innecesario a archivos.
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+
+            // Mantener el portal dentro de la aplicación.
+            webViewClient = object : WebViewClient() {
+
+                override fun shouldOverrideUrlLoading(
+                    view: WebView?,
+                    request: android.webkit.WebResourceRequest?
+                ): Boolean {
+
+                    val url =
+                        request?.url?.toString().orEmpty()
+
+                    // Solo permitir la página local del portal.
+                    return url.substringBefore("#") != direccionLocal
+                }
+            }
+
+            loadUrl(direccionLocal)
+        }
+    }
+
+    // Liberar recursos cuando se abandona la pantalla.
+    DisposableEffect(webView) {
+
+        onDispose {
+
+            webView.stopLoading()
+            webView.destroy()
+        }
+    }
+
+    Scaffold(
+
+        containerColor = Color(0xFFF4F7F5),
+
+        topBar = {
+
+            TopAppBar(
+
+                title = {
+
+                    Column {
+
+                        Text(
+                            text = "Centro de ayuda",
+                            color = verde
+                        )
+
+                        Text(
+                            text = "Portal integrado EcoRecicla",
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                },
+
+                navigationIcon = {
+
+                    TextButton(
+                        onClick = onBackClick
+                    ) {
+
+                        Text(
+                            text = "‹ Volver",
+                            color = verde
+                        )
+                    }
+                },
+
+                actions = {
+
+                    TextButton(
+                        onClick = {
+                            webView.reload()
+                        }
+                    ) {
+
+                        Text(
+                            text = "Recargar",
+                            color = verde
+                        )
+                    }
+                },
+
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.White
+                )
+            )
+        }
+
+    ) { padding ->
+
+        AndroidView(
+
+            factory = {
+                webView
+            },
+
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
         )
     }
 }

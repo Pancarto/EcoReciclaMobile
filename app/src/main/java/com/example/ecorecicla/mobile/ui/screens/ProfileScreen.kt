@@ -1,5 +1,7 @@
 package com.example.ecorecicla.mobile.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -13,12 +15,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.example.ecorecicla.mobile.ui.components.EcoCerrarSesionDialog
 import java.text.NumberFormat
 import java.util.Locale
@@ -26,11 +28,8 @@ import java.util.Locale
 // ======================================================
 // ECORECICLA MOBILE
 // ARCHIVO: ProfileScreen.kt
-// RESPONSABILIDAD: Perfil personal del usuario.
 // ARQUITECTURA: MVVM y State Hoisting.
 // ======================================================
-
-// Identidad visual.
 
 private val PVerde = Color(0xFF166534)
 private val PVerdeOscuro = Color(0xFF103D29)
@@ -43,15 +42,10 @@ private val PBorde = Color(0xFFE0E8E2)
 private val PRojo = Color(0xFFB91C1C)
 private val PRojoClaro = Color(0xFFFDECEC)
 private val PDorado = Color(0xFFEBC76C)
-
-// ======================================================
-// FUNCIONES AUXILIARES
-// ======================================================
+private val PAzul = Color(0xFF2563EB)
 
 // Formato numérico colombiano.
-
 private fun formatoPerfil(numero: Number): String {
-
     return NumberFormat
         .getNumberInstance(Locale("es", "CO"))
         .apply {
@@ -60,10 +54,8 @@ private fun formatoPerfil(numero: Number): String {
         .format(numero)
 }
 
-// Obtener iniciales del nombre del usuario.
-
+// Obtener iniciales del usuario.
 private fun inicialesPerfil(nombre: String): String {
-
     return nombre.trim()
         .split(Regex("\\s+"))
         .filter { it.isNotBlank() }
@@ -80,32 +72,23 @@ private fun inicialesPerfil(nombre: String): String {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-
     nombreUsuario: String,
-
     correo: String,
-
     puntos: Number,
-
     reciclajes: Number,
-
     kilogramos: Number,
-
     onBackClick: () -> Unit = {},
-
     onMyRewardsClick: () -> Unit = {},
-
     onHistoryClick: () -> Unit = {},
-
     onRewardsClick: () -> Unit = {},
-
     onRecyclingClick: () -> Unit = {},
-
-    onLogoutClick: () -> Unit = {}
-
+    onLogoutClick: () -> Unit = {},
+    onPortalWebClick: () -> Unit = {}
 ) {
 
-    var confirmarSalida by remember(nombreUsuario) {
+    val context = LocalContext.current
+
+    var confirmarSalida by remember {
         mutableStateOf(false)
     }
 
@@ -113,18 +96,17 @@ fun ProfileScreen(
         mutableStateOf(false)
     }
 
-    Scaffold(
+    var errorNavegador by remember {
+        mutableStateOf(false)
+    }
 
+    Scaffold(
         containerColor = PFondo,
 
         topBar = {
-
             TopAppBar(
-
                 title = {
-
                     Column {
-
                         Text(
                             text = "EcoRecicla",
                             fontSize = 22.sp,
@@ -142,11 +124,7 @@ fun ProfileScreen(
                 },
 
                 navigationIcon = {
-
-                    TextButton(
-                        onClick = onBackClick
-                    ) {
-
+                    TextButton(onClick = onBackClick) {
                         Text(
                             text = "‹",
                             fontSize = 34.sp,
@@ -155,30 +133,25 @@ fun ProfileScreen(
                     }
                 },
 
-                colors = TopAppBarDefaults
-                    .topAppBarColors(
-                        containerColor = Color.White
-                    )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.White
+                )
             )
         }
 
     ) { padding ->
 
         Column(
-
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(18.dp),
 
-            verticalArrangement =
-                Arrangement.spacedBy(18.dp)
-
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
 
-            // Encabezado de la pantalla.
-
+            // Encabezado.
             Column {
 
                 Text(
@@ -208,14 +181,9 @@ fun ProfileScreen(
                 )
             }
 
-            // Tarjeta principal del usuario.
+            TarjetaIdentidadPerfil(nombreUsuario)
 
-            TarjetaIdentidadPerfil(
-                nombre = nombreUsuario
-            )
-
-            // Estadísticas reales.
-
+            // Estadísticas reales desde SQLite.
             Text(
                 text = "Mi impacto ambiental",
                 fontSize = 21.sp,
@@ -224,59 +192,38 @@ fun ProfileScreen(
             )
 
             Row(
-
                 modifier = Modifier.fillMaxWidth(),
-
-                horizontalArrangement =
-                    Arrangement.spacedBy(9.dp)
-
+                horizontalArrangement = Arrangement.spacedBy(9.dp)
             ) {
 
                 EstadisticaPerfil(
-
                     titulo = "Puntos",
-
                     valor = formatoPerfil(puntos),
-
                     icono = "★",
-
                     modifier = Modifier.weight(1f)
                 )
 
                 EstadisticaPerfil(
-
                     titulo = "Reciclajes",
-
                     valor = formatoPerfil(reciclajes),
-
                     icono = "♻",
-
                     modifier = Modifier.weight(1f)
                 )
 
                 EstadisticaPerfil(
-
                     titulo = "Kg reciclados",
-
                     valor = formatoPerfil(kilogramos),
-
                     icono = "🌱",
-
                     modifier = Modifier.weight(1f)
                 )
             }
 
-            // Información personal.
-
             InformacionPersonalPerfil(
-
                 nombre = nombreUsuario,
-
                 correo = correo
             )
 
-            // Accesos rápidos.
-
+            // Opciones de la cuenta.
             Text(
                 text = "Mi cuenta",
                 fontSize = 21.sp,
@@ -285,15 +232,10 @@ fun ProfileScreen(
             )
 
             Surface(
-
                 modifier = Modifier.fillMaxWidth(),
-
                 shape = RoundedCornerShape(24.dp),
-
                 color = Color.White,
-
                 shadowElevation = 1.dp
-
             ) {
 
                 Column(
@@ -301,78 +243,45 @@ fun ProfileScreen(
                 ) {
 
                     OpcionPerfil(
-
                         icono = "🎟️",
-
                         titulo = "Mis premios",
-
-                        descripcion =
-                            "Consulta tus códigos ECO#",
-
+                        descripcion = "Consulta tus códigos ECO#",
                         onClick = onMyRewardsClick
                     )
 
-                    HorizontalDivider(
-                        color = PBorde
-                    )
+                    HorizontalDivider(color = PBorde)
 
                     OpcionPerfil(
-
                         icono = "◷",
-
                         titulo = "Mi actividad",
-
-                        descripcion =
-                            "Historial de movimientos",
-
+                        descripcion = "Historial de movimientos",
                         onClick = onHistoryClick
                     )
 
-                    HorizontalDivider(
-                        color = PBorde
-                    )
+                    HorizontalDivider(color = PBorde)
 
                     OpcionPerfil(
-
                         icono = "🎁",
-
                         titulo = "Recompensas",
-
-                        descripcion =
-                            "Descubre nuevos premios",
-
+                        descripcion = "Descubre nuevos premios",
                         onClick = onRewardsClick
                     )
 
-                    HorizontalDivider(
-                        color = PBorde
-                    )
+                    HorizontalDivider(color = PBorde)
 
                     OpcionPerfil(
-
                         icono = "♻",
-
                         titulo = "Registrar reciclaje",
-
-                        descripcion =
-                            "Continúa generando impacto",
-
+                        descripcion = "Continúa generando impacto",
                         onClick = onRecyclingClick
                     )
 
-                    HorizontalDivider(
-                        color = PBorde
-                    )
+                    HorizontalDivider(color = PBorde)
 
                     OpcionPerfil(
-
                         icono = "ⓘ",
-
                         titulo = "Acerca de EcoRecicla",
-
-                        descripcion =
-                            "Conoce nuestro propósito",
-
+                        descripcion = "Conoce nuestro propósito",
                         onClick = {
                             mostrarAcercaDe = true
                         }
@@ -380,47 +289,120 @@ fun ProfileScreen(
                 }
             }
 
-            // Mensaje motivacional.
+            // ==========================================
+            // NUEVO MÓDULO WEB
+            // ==========================================
+
+            Text(
+                text = "Ayuda y servicios digitales",
+                fontSize = 21.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = PTexto
+            )
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = Color.White,
+                shape = RoundedCornerShape(24.dp),
+                shadowElevation = 1.dp
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(12.dp)
+                ) {
+
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = PVerdeClaro,
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+
+                            Text(
+                                text = "🌐 Portal digital EcoRecicla",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = PVerde
+                            )
+
+                            Spacer(Modifier.height(7.dp))
+
+                            Text(
+                                text = "Consulta información, recomendaciones y servicios desde nuestra aplicación.",
+                                fontSize = 12.sp,
+                                lineHeight = 19.sp,
+                                color = PTexto
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(10.dp))
+
+                    // Navegación interna mediante WebView.
+                    OpcionPerfil(
+                        icono = "🌐",
+                        titulo = "Centro de ayuda",
+                        descripcion = "Abrir portal integrado",
+                        onClick = onPortalWebClick
+                    )
+
+                    HorizontalDivider(color = PBorde)
+
+                    // Intent implícito para navegador externo.
+                    OpcionPerfil(
+                        icono = "↗",
+                        titulo = "Abrir en navegador externo",
+                        descripcion = "Visita el repositorio del proyecto",
+                        onClick = {
+
+                            try {
+
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(
+                                        "https://github.com/Pancarto/EcoReciclaMobile"
+                                    )
+                                )
+
+                                context.startActivity(intent)
+
+                            } catch (e: Exception) {
+
+                                errorNavegador = true
+                            }
+                        }
+                    )
+                }
+            }
 
             MensajeAmbientalPerfil()
 
             // Cierre de sesión.
-
             Surface(
-
                 modifier = Modifier.fillMaxWidth(),
-
                 color = PRojoClaro,
-
                 shape = RoundedCornerShape(21.dp),
-
                 onClick = {
-
                     confirmarSalida = true
                 }
-
             ) {
 
                 Row(
-
                     modifier = Modifier.padding(19.dp),
-
-                    verticalAlignment =
-                        Alignment.CenterVertically
-
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
 
                     Box(
-
                         modifier = Modifier
                             .size(48.dp)
                             .background(
                                 Color.White,
                                 RoundedCornerShape(15.dp)
                             ),
-
                         contentAlignment = Alignment.Center
-
                     ) {
 
                         Text(
@@ -463,16 +445,11 @@ fun ProfileScreen(
             }
 
             // Información institucional.
-
             Column(
-
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 15.dp),
-
-                horizontalAlignment =
-                    Alignment.CenterHorizontally
-
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
                 Text(
@@ -502,58 +479,70 @@ fun ProfileScreen(
         }
     }
 
-    // ==================================================
-    // CONFIRMACIÓN DE CIERRE DE SESIÓN
-    // Reutiliza el componente existente.
-    // ==================================================
-
+    // Confirmación personalizada.
     if (confirmarSalida) {
 
         EcoCerrarSesionDialog(
-
             nombre = nombreUsuario,
 
             onCancelar = {
-
                 confirmarSalida = false
             },
 
             onConfirmar = {
-
                 confirmarSalida = false
-
                 onLogoutClick()
             }
         )
     }
 
-    // Información acerca del proyecto.
-
     if (mostrarAcercaDe) {
 
         AcercaDeEcoReciclaDialog(
-
             onCerrar = {
-
                 mostrarAcercaDe = false
+            }
+        )
+    }
+
+    if (errorNavegador) {
+
+        AlertDialog(
+            onDismissRequest = {
+                errorNavegador = false
+            },
+
+            title = {
+                Text("Navegador no disponible")
+            },
+
+            text = {
+                Text(
+                    "No encontramos una aplicación compatible para abrir el enlace."
+                )
+            },
+
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        errorNavegador = false
+                    }
+                ) {
+                    Text("Entendido")
+                }
             }
         )
     }
 }
 
 // ======================================================
-// TARJETA PRINCIPAL DEL USUARIO
+// TARJETA DE IDENTIDAD
 // ======================================================
 
 @Composable
-private fun TarjetaIdentidadPerfil(
-
-    nombre: String
-
-) {
+private fun TarjetaIdentidadPerfil(nombre: String) {
 
     Box(
-
         modifier = Modifier
             .fillMaxWidth()
             .background(
@@ -566,36 +555,25 @@ private fun TarjetaIdentidadPerfil(
                 ),
                 RoundedCornerShape(29.dp)
             )
-
     ) {
 
-        // Decoración ambiental.
-
         Canvas(
-
             modifier = Modifier.matchParentSize()
-
         ) {
 
             drawCircle(
-
                 color = Color.White.copy(alpha = 0.05f),
-
                 radius = size.width * 0.36f,
-
-                center = androidx.compose.ui.geometry.Offset(
+                center = Offset(
                     size.width * 0.95f,
                     size.height * 0.10f
                 )
             )
 
             drawCircle(
-
                 color = Color.White.copy(alpha = 0.05f),
-
                 radius = size.width * 0.30f,
-
-                center = androidx.compose.ui.geometry.Offset(
+                center = Offset(
                     size.width * 0.05f,
                     size.height * 0.95f
                 )
@@ -603,68 +581,43 @@ private fun TarjetaIdentidadPerfil(
         }
 
         Column(
-
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(27.dp),
-
-            horizontalAlignment =
-                Alignment.CenterHorizontally
-
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // Avatar con iniciales reales.
-
             Box(
-
                 modifier = Modifier
                     .size(102.dp)
                     .background(
                         Color.White.copy(alpha = 0.18f),
                         CircleShape
                     ),
-
                 contentAlignment = Alignment.Center
-
             ) {
 
                 Box(
-
                     modifier = Modifier
                         .size(85.dp)
-                        .background(
-                            Color.White,
-                            CircleShape
-                        ),
-
+                        .background(Color.White, CircleShape),
                     contentAlignment = Alignment.Center
-
                 ) {
 
                     Text(
-
                         text = inicialesPerfil(nombre),
-
                         fontSize = 31.sp,
-
                         fontWeight = FontWeight.ExtraBold,
-
                         color = PVerde
                     )
                 }
 
                 Box(
-
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(29.dp)
-                        .background(
-                            PDorado,
-                            CircleShape
-                        ),
-
+                        .background(PDorado, CircleShape),
                     contentAlignment = Alignment.Center
-
                 ) {
 
                     Text(
@@ -679,17 +632,11 @@ private fun TarjetaIdentidadPerfil(
             Spacer(Modifier.height(17.dp))
 
             Text(
-
                 text = nombre,
-
                 fontSize = 24.sp,
-
                 lineHeight = 30.sp,
-
                 fontWeight = FontWeight.ExtraBold,
-
                 color = Color.White,
-
                 textAlign = TextAlign.Center
             )
 
@@ -705,26 +652,18 @@ private fun TarjetaIdentidadPerfil(
             Spacer(Modifier.height(17.dp))
 
             Surface(
-
                 color = Color.White.copy(alpha = 0.15f),
-
                 shape = RoundedCornerShape(30.dp)
-
             ) {
 
                 Text(
-
                     text = "🌱 Agente del cambio",
-
                     modifier = Modifier.padding(
                         horizontal = 17.dp,
                         vertical = 9.dp
                     ),
-
                     fontSize = 12.sp,
-
                     fontWeight = FontWeight.Bold,
-
                     color = Color.White
                 )
             }
@@ -733,59 +672,42 @@ private fun TarjetaIdentidadPerfil(
 }
 
 // ======================================================
-// TARJETAS DE ESTADÍSTICAS
+// ESTADÍSTICAS
 // ======================================================
 
 @Composable
 private fun EstadisticaPerfil(
-
     titulo: String,
-
     valor: String,
-
     icono: String,
-
     modifier: Modifier = Modifier
-
 ) {
 
     Surface(
-
         modifier = modifier,
-
         color = Color.White,
-
         shape = RoundedCornerShape(21.dp),
-
         shadowElevation = 1.dp
-
     ) {
 
         Column(
-
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
                     horizontal = 8.dp,
                     vertical = 17.dp
                 ),
-
-            horizontalAlignment =
-                Alignment.CenterHorizontally
-
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
             Box(
-
                 modifier = Modifier
                     .size(43.dp)
                     .background(
                         PVerdeClaro,
                         RoundedCornerShape(13.dp)
                     ),
-
                 contentAlignment = Alignment.Center
-
             ) {
 
                 Text(
@@ -798,28 +720,19 @@ private fun EstadisticaPerfil(
             Spacer(Modifier.height(11.dp))
 
             Text(
-
                 text = valor,
-
                 fontSize = 23.sp,
-
                 fontWeight = FontWeight.ExtraBold,
-
                 color = PVerde,
-
                 textAlign = TextAlign.Center
             )
 
             Spacer(Modifier.height(5.dp))
 
             Text(
-
                 text = titulo,
-
                 fontSize = 10.sp,
-
                 color = PGris,
-
                 textAlign = TextAlign.Center
             )
         }
@@ -832,23 +745,15 @@ private fun EstadisticaPerfil(
 
 @Composable
 private fun InformacionPersonalPerfil(
-
     nombre: String,
-
     correo: String
-
 ) {
 
     Surface(
-
         modifier = Modifier.fillMaxWidth(),
-
         color = Color.White,
-
         shape = RoundedCornerShape(24.dp),
-
         shadowElevation = 1.dp
-
     ) {
 
         Column(
@@ -865,45 +770,28 @@ private fun InformacionPersonalPerfil(
             Spacer(Modifier.height(17.dp))
 
             FilaInformacionPerfil(
-
                 icono = "👤",
-
                 titulo = "Nombre completo",
-
                 valor = nombre
             )
 
             Spacer(Modifier.height(13.dp))
-
-            HorizontalDivider(
-                color = PBorde
-            )
-
+            HorizontalDivider(color = PBorde)
             Spacer(Modifier.height(13.dp))
 
             FilaInformacionPerfil(
-
                 icono = "✉",
-
                 titulo = "Correo electrónico",
-
                 valor = correo
             )
 
             Spacer(Modifier.height(13.dp))
-
-            HorizontalDivider(
-                color = PBorde
-            )
-
+            HorizontalDivider(color = PBorde)
             Spacer(Modifier.height(13.dp))
 
             FilaInformacionPerfil(
-
                 icono = "♻",
-
                 titulo = "Tipo de cuenta",
-
                 valor = "Usuario EcoRecicla"
             )
         }
@@ -912,35 +800,24 @@ private fun InformacionPersonalPerfil(
 
 @Composable
 private fun FilaInformacionPerfil(
-
     icono: String,
-
     titulo: String,
-
     valor: String
-
 ) {
 
     Row(
-
         modifier = Modifier.fillMaxWidth(),
-
-        verticalAlignment =
-            Alignment.CenterVertically
-
+        verticalAlignment = Alignment.CenterVertically
     ) {
 
         Box(
-
             modifier = Modifier
                 .size(44.dp)
                 .background(
                     PVerdeClaro,
                     RoundedCornerShape(13.dp)
                 ),
-
             contentAlignment = Alignment.Center
-
         ) {
 
             Text(
@@ -980,49 +857,32 @@ private fun FilaInformacionPerfil(
 
 @Composable
 private fun OpcionPerfil(
-
     icono: String,
-
     titulo: String,
-
     descripcion: String,
-
     onClick: () -> Unit
-
 ) {
 
     Surface(
-
         onClick = onClick,
-
         modifier = Modifier.fillMaxWidth(),
-
         color = Color.White,
-
         shape = RoundedCornerShape(15.dp)
-
     ) {
 
         Row(
-
             modifier = Modifier.padding(12.dp),
-
-            verticalAlignment =
-                Alignment.CenterVertically
-
+            verticalAlignment = Alignment.CenterVertically
         ) {
 
             Box(
-
                 modifier = Modifier
                     .size(47.dp)
                     .background(
                         PVerdeClaro,
                         RoundedCornerShape(14.dp)
                     ),
-
                 contentAlignment = Alignment.Center
-
             ) {
 
                 Text(
@@ -1074,22 +934,14 @@ private fun OpcionPerfil(
 private fun MensajeAmbientalPerfil() {
 
     Surface(
-
         modifier = Modifier.fillMaxWidth(),
-
         shape = RoundedCornerShape(22.dp),
-
         color = PVerdeClaro
-
     ) {
 
         Row(
-
             modifier = Modifier.padding(19.dp),
-
-            verticalAlignment =
-                Alignment.CenterVertically
-
+            verticalAlignment = Alignment.CenterVertically
         ) {
 
             Text(
@@ -1124,63 +976,44 @@ private fun MensajeAmbientalPerfil() {
 }
 
 // ======================================================
-// VENTANA ACERCA DE ECORECICLA
+// ACERCA DE ECORECICLA
 // ======================================================
 
 @Composable
 private fun AcercaDeEcoReciclaDialog(
-
     onCerrar: () -> Unit
-
 ) {
 
-    Dialog(
-
+    androidx.compose.ui.window.Dialog(
         onDismissRequest = onCerrar,
 
-        properties = DialogProperties(
+        properties = androidx.compose.ui.window.DialogProperties(
             usePlatformDefaultWidth = false
         )
-
     ) {
 
         Surface(
-
             modifier = Modifier
                 .widthIn(max = 440.dp)
                 .fillMaxWidth(0.92f),
-
             shape = RoundedCornerShape(30.dp),
-
             color = Color.White,
-
             shadowElevation = 12.dp
-
         ) {
 
             Column(
-
                 modifier = Modifier
                     .heightIn(max = 700.dp)
                     .verticalScroll(rememberScrollState())
                     .padding(25.dp),
-
-                horizontalAlignment =
-                    Alignment.CenterHorizontally
-
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
                 Box(
-
                     modifier = Modifier
                         .size(91.dp)
-                        .background(
-                            PVerdeClaro,
-                            CircleShape
-                        ),
-
+                        .background(PVerdeClaro, CircleShape),
                     contentAlignment = Alignment.Center
-
                 ) {
 
                     Text(
@@ -1204,35 +1037,25 @@ private fun AcercaDeEcoReciclaDialog(
                 Text(
                     text = "Recicla, gana y transforma.",
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
                     color = PGris
                 )
 
                 Spacer(Modifier.height(20.dp))
 
                 Text(
-
-                    text = "EcoRecicla es una iniciativa tecnológica que promueve el reciclaje mediante un sistema de incentivos y recompensas, motivando a las personas a participar activamente en el cuidado del medio ambiente.",
-
+                    text = "EcoRecicla es una iniciativa tecnológica que promueve el reciclaje mediante un sistema de incentivos y recompensas.",
                     fontSize = 13.sp,
-
                     lineHeight = 21.sp,
-
                     color = PTexto,
-
                     textAlign = TextAlign.Center
                 )
 
                 Spacer(Modifier.height(18.dp))
 
                 Surface(
-
                     modifier = Modifier.fillMaxWidth(),
-
                     color = PFondo,
-
                     shape = RoundedCornerShape(18.dp)
-
                 ) {
 
                     Column(
@@ -1240,53 +1063,41 @@ private fun AcercaDeEcoReciclaDialog(
                     ) {
 
                         FilaAcercaDe(
-                            titulo = "Aplicación",
-                            valor = "EcoRecicla Mobile"
+                            "Aplicación",
+                            "EcoRecicla Mobile"
                         )
 
-                        HorizontalDivider(
-                            color = PBorde
-                        )
+                        HorizontalDivider(color = PBorde)
 
-                        FilaAcercaDe(
-                            titulo = "Versión",
-                            valor = "1.0"
-                        )
+                        FilaAcercaDe("Versión", "1.0")
 
-                        HorizontalDivider(
-                            color = PBorde
-                        )
+                        HorizontalDivider(color = PBorde)
 
                         FilaAcercaDe(
-                            titulo = "Tecnología",
-                            valor = "Kotlin y Jetpack Compose"
+                            "Tecnología",
+                            "Kotlin y Jetpack Compose"
                         )
 
-                        HorizontalDivider(
-                            color = PBorde
-                        )
+                        HorizontalDivider(color = PBorde)
 
-                        FilaAcercaDe(
-                            titulo = "Base de datos",
-                            valor = "SQLite"
-                        )
+                        FilaAcercaDe("Base de datos", "SQLite")
 
-                        HorizontalDivider(
-                            color = PBorde
-                        )
+                        HorizontalDivider(color = PBorde)
+
+                        FilaAcercaDe("Arquitectura", "MVVM")
+
+                        HorizontalDivider(color = PBorde)
 
                         FilaAcercaDe(
-                            titulo = "Arquitectura",
-                            valor = "MVVM"
+                            "Módulo web",
+                            "HTML, CSS, JavaScript y WebView"
                         )
 
-                        HorizontalDivider(
-                            color = PBorde
-                        )
+                        HorizontalDivider(color = PBorde)
 
                         FilaAcercaDe(
-                            titulo = "Institución del piloto académico",
-                            valor = "Fundación Universitaria San Mateo"
+                            "Institución del piloto académico",
+                            "Fundación Universitaria San Mateo"
                         )
                     }
                 }
@@ -1294,34 +1105,24 @@ private fun AcercaDeEcoReciclaDialog(
                 Spacer(Modifier.height(19.dp))
 
                 Text(
-
-                    text = "Desarrollado como proyecto académico de Ingeniería de Sistemas, con el propósito de promover hábitos sostenibles.",
-
+                    text = "Desarrollado como proyecto académico de Ingeniería de Sistemas.",
                     fontSize = 12.sp,
-
                     lineHeight = 19.sp,
-
                     color = PGris,
-
                     textAlign = TextAlign.Center
                 )
 
                 Spacer(Modifier.height(21.dp))
 
                 Button(
-
                     onClick = onCerrar,
-
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 52.dp),
-
                     shape = RoundedCornerShape(15.dp),
-
                     colors = ButtonDefaults.buttonColors(
                         containerColor = PVerde
                     )
-
                 ) {
 
                     Text(
@@ -1336,19 +1137,14 @@ private fun AcercaDeEcoReciclaDialog(
 
 @Composable
 private fun FilaAcercaDe(
-
     titulo: String,
-
     valor: String
-
 ) {
 
     Column(
-
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 10.dp)
-
     ) {
 
         Text(
@@ -1367,7 +1163,3 @@ private fun FilaAcercaDe(
         )
     }
 }
-
-// ======================================================
-// FIN DEL ARCHIVO
-// ======================================================
