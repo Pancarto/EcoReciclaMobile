@@ -1,5 +1,6 @@
 package com.example.ecorecicla.mobile.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,7 +11,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -19,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ecorecicla.mobile.R
 import com.example.ecorecicla.mobile.viewmodel.RegisterViewModel
 
 // ======================================================
@@ -27,6 +32,7 @@ import com.example.ecorecicla.mobile.viewmodel.RegisterViewModel
 // ARQUITECTURA: MVVM
 // PATRÓN DE COMPORTAMIENTO: OBSERVER
 // RESPONSABILIDAD: Interfaz gráfica de registro.
+// IDENTIDAD VISUAL: Logo oficial de EcoRecicla.
 // ======================================================
 
 @Composable
@@ -48,9 +54,10 @@ fun RegisterScreen(
     // IDENTIDAD VISUAL
     // ==================================================
 
-    val verde = Color(0xFF166534)
-    val fondo = Color(0xFFF2F7F3)
-    val textoOscuro = Color(0xFF17251B)
+    val verde = MaterialTheme.colorScheme.primary
+    val fondo = MaterialTheme.colorScheme.background
+    val textoOscuro = MaterialTheme.colorScheme.onSurface
+    val textoSecundario = MaterialTheme.colorScheme.onSurfaceVariant
 
     // ==================================================
     // COLORES DE LOS CAMPOS
@@ -58,7 +65,7 @@ fun RegisterScreen(
 
     val coloresCampos = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = verde,
-        unfocusedBorderColor = Color(0xFF82988A),
+        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
         focusedLabelColor = verde,
         cursorColor = verde
     )
@@ -85,42 +92,26 @@ fun RegisterScreen(
     ) {
 
         // ==============================================
-        // LOGOTIPO
+        // LOGOTIPO OFICIAL
         // ==============================================
 
-        Box(
+        LogoRegistroEcoRecicla()
 
-            modifier = Modifier
-                .size(76.dp)
-                .background(
-                    color = verde,
-                    shape = RoundedCornerShape(20.dp)
-                ),
-
-            contentAlignment = Alignment.Center
-
-        ) {
-
-            Text(
-                text = "♻",
-                fontSize = 42.sp,
-                color = Color.White
-            )
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = "EcoRecicla",
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.ExtraBold,
             color = verde
         )
 
+        Spacer(modifier = Modifier.height(4.dp))
+
         Text(
             text = "Recicla · Gana · Transforma",
-            fontSize = 13.sp,
-            color = Color.DarkGray
+            style = MaterialTheme.typography.bodyMedium,
+            color = textoSecundario
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -133,10 +124,10 @@ fun RegisterScreen(
 
             modifier = Modifier.fillMaxWidth(),
 
-            shape = RoundedCornerShape(24.dp),
+            shape = MaterialTheme.shapes.large,
 
             colors = CardDefaults.cardColors(
-                containerColor = Color.White
+                containerColor = MaterialTheme.colorScheme.surface
             ),
 
             elevation = CardDefaults.cardElevation(
@@ -151,17 +142,17 @@ fun RegisterScreen(
 
                 Text(
                     text = "Crea tu cuenta",
-                    fontSize = 24.sp,
+                    style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = textoOscuro
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "Únete a nuestra comunidad y comienza a transformar el planeta.",
-                    fontSize = 13.sp,
-                    color = Color.DarkGray
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = textoSecundario
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -172,15 +163,17 @@ fun RegisterScreen(
 
                 OutlinedTextField(
 
-                    // Obtiene el estado desde el ViewModel.
                     value = uiState.nombre,
 
-                    // Delega los cambios al ViewModel.
                     onValueChange =
                         registerViewModel::onNombreChange,
 
                     label = {
                         Text("Nombre completo")
+                    },
+
+                    placeholder = {
+                        Text("Ingresa tu nombre")
                     },
 
                     modifier = Modifier.fillMaxWidth(),
@@ -191,7 +184,7 @@ fun RegisterScreen(
 
                     isError = uiState.errorNombre != null,
 
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
 
                     colors = coloresCampos,
 
@@ -222,6 +215,10 @@ fun RegisterScreen(
                         Text("Correo electrónico")
                     },
 
+                    placeholder = {
+                        Text("Ingresa tu correo")
+                    },
+
                     modifier = Modifier.fillMaxWidth(),
 
                     singleLine = true,
@@ -234,7 +231,7 @@ fun RegisterScreen(
                         keyboardType = KeyboardType.Email
                     ),
 
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
 
                     colors = coloresCampos,
 
@@ -265,6 +262,10 @@ fun RegisterScreen(
                         Text("Contraseña")
                     },
 
+                    placeholder = {
+                        Text("Crea una contraseña")
+                    },
+
                     modifier = Modifier.fillMaxWidth(),
 
                     singleLine = true,
@@ -277,7 +278,7 @@ fun RegisterScreen(
                         keyboardType = KeyboardType.Password
                     ),
 
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
 
                     colors = coloresCampos,
 
@@ -295,7 +296,9 @@ fun RegisterScreen(
                         TextButton(
 
                             onClick =
-                                registerViewModel::togglePasswordVisibility
+                                registerViewModel::togglePasswordVisibility,
+
+                            enabled = !uiState.isLoading
 
                         ) {
 
@@ -307,6 +310,7 @@ fun RegisterScreen(
                                     "Ver",
 
                                 color = verde,
+
                                 fontSize = 12.sp
                             )
                         }
@@ -339,6 +343,10 @@ fun RegisterScreen(
                         Text("Confirmar contraseña")
                     },
 
+                    placeholder = {
+                        Text("Repite tu contraseña")
+                    },
+
                     modifier = Modifier.fillMaxWidth(),
 
                     singleLine = true,
@@ -352,7 +360,7 @@ fun RegisterScreen(
                         keyboardType = KeyboardType.Password
                     ),
 
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
 
                     colors = coloresCampos,
 
@@ -368,7 +376,9 @@ fun RegisterScreen(
                         TextButton(
 
                             onClick =
-                                registerViewModel::toggleConfirmarVisibility
+                                registerViewModel::toggleConfirmarVisibility,
+
+                            enabled = !uiState.isLoading
 
                         ) {
 
@@ -380,6 +390,7 @@ fun RegisterScreen(
                                     "Ver",
 
                                 color = verde,
+
                                 fontSize = 12.sp
                             )
                         }
@@ -403,8 +414,8 @@ fun RegisterScreen(
 
                 Button(
 
-                    // Toda la validación se realiza
-                    // desde RegisterViewModel.
+                    // La validación y el registro se realizan
+                    // desde el ViewModel y la capa de datos.
 
                     onClick = registerViewModel::register,
 
@@ -412,17 +423,18 @@ fun RegisterScreen(
 
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
+                        .height(54.dp),
 
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
 
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = verde
+                        containerColor = verde,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
 
                 ) {
 
-                    // Indicador preparado para la API.
+                    // Indicador durante el registro.
 
                     if (uiState.isLoading) {
 
@@ -430,7 +442,7 @@ fun RegisterScreen(
 
                             modifier = Modifier.size(22.dp),
 
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
 
                             strokeWidth = 2.dp
                         )
@@ -461,9 +473,13 @@ fun RegisterScreen(
 
                         text = mensaje,
 
-                        color = verde,
+                        color = if (uiState.isRegistered) {
+                            verde
+                        } else {
+                            MaterialTheme.colorScheme.error
+                        },
 
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.bodySmall,
 
                         textAlign = TextAlign.Center,
 
@@ -474,7 +490,7 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 HorizontalDivider(
-                    color = Color(0xFFDCE7DF)
+                    color = MaterialTheme.colorScheme.outlineVariant
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -487,16 +503,18 @@ fun RegisterScreen(
 
                     modifier = Modifier.fillMaxWidth(),
 
-                    horizontalArrangement = Arrangement.Center,
+                    horizontalArrangement =
+                        Arrangement.Center,
 
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment =
+                        Alignment.CenterVertically
 
                 ) {
 
                     Text(
                         text = "¿Ya tienes cuenta?",
-                        fontSize = 12.sp,
-                        color = Color.DarkGray
+                        style = MaterialTheme.typography.bodySmall,
+                        color = textoSecundario
                     )
 
                     TextButton(
@@ -534,17 +552,82 @@ fun RegisterScreen(
 
         Text(
             text = "Cada acción cuenta para un futuro sostenible.",
-            fontSize = 11.sp,
-            color = Color.DarkGray,
+            style = MaterialTheme.typography.bodySmall,
+            color = textoSecundario,
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Text(
             text = "EcoRecicla Mobile · V1.0",
-            fontSize = 10.sp,
-            color = Color.Gray
+            style = MaterialTheme.typography.labelSmall,
+            color = textoSecundario
         )
+    }
+}
+
+// ======================================================
+// COMPONENTE: LOGO OFICIAL DE ECORECICLA
+// RESPONSABILIDAD: Identidad visual del registro.
+// RECURSO: res/drawable/logo_ecorecicla.png
+// DISPONIBILIDAD: Local, sin conexión a Internet.
+// ======================================================
+
+@Composable
+private fun LogoRegistroEcoRecicla() {
+
+    Box(
+
+        modifier = Modifier
+            .size(138.dp)
+            .background(
+
+                color = MaterialTheme.colorScheme.primary.copy(
+                    alpha = 0.08f
+                ),
+
+                shape = RoundedCornerShape(36.dp)
+            ),
+
+        contentAlignment = Alignment.Center
+
+    ) {
+
+        // Contenedor principal con bordes y elevación.
+
+        Surface(
+
+            modifier = Modifier.size(110.dp),
+
+            shape = RoundedCornerShape(28.dp),
+
+            color = Color.White,
+
+            shadowElevation = 8.dp
+
+        ) {
+
+            // Imagen oficial almacenada en drawable.
+
+            Image(
+
+                painter = painterResource(
+                    id = R.drawable.logo_ecorecicla
+                ),
+
+                contentDescription =
+                    "Logo oficial de EcoRecicla",
+
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(4.dp)
+                    .clip(
+                        RoundedCornerShape(24.dp)
+                    ),
+
+                contentScale = ContentScale.Fit
+            )
+        }
     }
 }

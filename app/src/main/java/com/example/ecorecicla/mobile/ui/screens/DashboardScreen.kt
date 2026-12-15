@@ -1,5 +1,9 @@
 package com.example.ecorecicla.mobile.ui.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.ecorecicla.mobile.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -416,11 +420,8 @@ fun DashboardScreen(
 
 @Composable
 private fun EncabezadoDashboard(
-
     nombreUsuario: String,
-
     onProfileClick: () -> Unit
-
 ) {
 
     val iniciales = nombreUsuario
@@ -434,115 +435,72 @@ private fun EncabezadoDashboard(
         .ifBlank { "ER" }
 
     Row(
-
         modifier = Modifier.fillMaxWidth(),
-
-        verticalAlignment =
-            Alignment.CenterVertically
-
+        verticalAlignment = Alignment.CenterVertically
     ) {
 
-        // Logotipo ambiental.
-
-        Box(
-
-            modifier = Modifier
-                .size(48.dp)
-                .background(
-
-                    brush = Brush.linearGradient(
-
-                        listOf(
-                            VerdeProfundo,
-                            VerdeMedio
-                        )
-                    ),
-
-                    shape = RoundedCornerShape(16.dp)
-                ),
-
-            contentAlignment = Alignment.Center
-
+        // Logo oficial de EcoRecicla.
+        Surface(
+            modifier = Modifier.size(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            color = Color.White,
+            shadowElevation = 3.dp
         ) {
-
-            EcoDashboardIcon(
-
-                tipo = "reciclar",
-
-                color = Blanco,
-
-                modifier = Modifier.size(28.dp)
+            Image(
+                painter = painterResource(
+                    id = R.drawable.logo_ecorecicla
+                ),
+                contentDescription = "Logo oficial de EcoRecicla",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(3.dp)
+                    .clip(RoundedCornerShape(13.dp)),
+                contentScale = ContentScale.Fit
             )
         }
 
         Spacer(Modifier.width(11.dp))
 
         Column(
-
             modifier = Modifier.weight(1f)
-
         ) {
 
             Text(
-
                 text = "EcoRecicla",
-
                 fontSize = 23.sp,
-
                 fontWeight = FontWeight.ExtraBold,
-
                 color = VerdePrincipal
             )
 
             Text(
-
                 text = "RECICLA, GANA Y TRANSFORMA",
-
                 fontSize = 8.sp,
-
                 letterSpacing = 0.6.sp,
-
                 fontWeight = FontWeight.Medium,
-
                 color = TextoSecundario
             )
         }
 
         // Acceso al perfil independiente.
-
         Surface(
-
             onClick = onProfileClick,
-
             shape = CircleShape,
-
             color = VerdeClaro,
-
             modifier = Modifier.size(46.dp)
-
         ) {
-
             Box(
-
                 contentAlignment = Alignment.Center
-
             ) {
-
                 Text(
-
                     text = iniciales,
-
                     fontSize = 15.sp,
-
                     fontWeight = FontWeight.ExtraBold,
-
                     color = VerdePrincipal
                 )
             }
         }
     }
 }
-
 // ======================================================
 // TARJETA PRINCIPAL DE SALDO
 // ======================================================

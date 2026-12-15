@@ -1,5 +1,6 @@
 package com.example.ecorecicla.mobile.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -11,6 +12,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -20,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ecorecicla.mobile.R
 import com.example.ecorecicla.mobile.viewmodel.AuthViewModel
 
 // ======================================================
@@ -28,6 +34,7 @@ import com.example.ecorecicla.mobile.viewmodel.AuthViewModel
 // ARQUITECTURA: MVVM
 // PATRÓN: OBSERVER
 // RESPONSABILIDAD: Interfaz gráfica de autenticación.
+// IDENTIDAD VISUAL: Logo oficial de EcoRecicla.
 // ======================================================
 
 @Composable
@@ -76,28 +83,10 @@ fun LoginScreen(
             Spacer(Modifier.height(24.dp))
 
             // ==========================================
-            // IDENTIDAD VISUAL
+            // IDENTIDAD VISUAL OFICIAL
             // ==========================================
 
-            Box(
-
-                modifier = Modifier
-                    .size(88.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(24.dp)
-                    ),
-
-                contentAlignment = Alignment.Center
-
-            ) {
-
-                Text(
-                    text = "♻",
-                    fontSize = 48.sp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            LogoLoginEcoRecicla()
 
             Spacer(Modifier.height(16.dp))
 
@@ -105,8 +94,10 @@ fun LoginScreen(
                 text = "EcoRecicla",
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.ExtraBold
             )
+
+            Spacer(Modifier.height(4.dp))
 
             Text(
                 text = "Recicla · Gana · Transforma",
@@ -143,7 +134,8 @@ fun LoginScreen(
                     Text(
                         text = "Bienvenido",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Bold
                     )
 
                     Spacer(Modifier.height(8.dp))
@@ -243,7 +235,9 @@ fun LoginScreen(
                             TextButton(
 
                                 onClick =
-                                    authViewModel::togglePasswordVisibility
+                                    authViewModel::togglePasswordVisibility,
+
+                                enabled = !uiState.isLoading
 
                             ) {
 
@@ -267,7 +261,7 @@ fun LoginScreen(
                     )
 
                     // ==================================
-                    // NUEVA OPCIÓN: RECORDAR SESIÓN
+                    // RECORDAR SESIÓN
                     // ==================================
 
                     Row(
@@ -324,7 +318,7 @@ fun LoginScreen(
                         )
                     }
 
-                    // Explicar el comportamiento de la opción.
+                    // Explicación del comportamiento de la sesión.
                     Text(
 
                         text = if (uiState.recordarSesion) {
@@ -486,6 +480,67 @@ fun LoginScreen(
                 style = MaterialTheme.typography.labelSmall,
 
                 color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+// ======================================================
+// COMPONENTE: LOGO OFICIAL DE ECORECICLA
+// RESPONSABILIDAD: Mostrar la identidad de la aplicación.
+// RECURSO: res/drawable/logo_ecorecicla.png
+// FUNCIONAMIENTO: Disponible sin conexión a Internet.
+// ======================================================
+
+@Composable
+private fun LogoLoginEcoRecicla() {
+
+    Box(
+
+        modifier = Modifier
+            .size(138.dp)
+            .background(
+                color = MaterialTheme.colorScheme.primary.copy(
+                    alpha = 0.08f
+                ),
+                shape = RoundedCornerShape(36.dp)
+            ),
+
+        contentAlignment = Alignment.Center
+
+    ) {
+
+        // Contenedor principal del logo.
+        Surface(
+
+            modifier = Modifier.size(110.dp),
+
+            shape = RoundedCornerShape(28.dp),
+
+            color = Color.White,
+
+            shadowElevation = 8.dp
+
+        ) {
+
+            // Cargar la imagen desde los recursos locales.
+            Image(
+
+                painter = painterResource(
+                    id = R.drawable.logo_ecorecicla
+                ),
+
+                contentDescription =
+                    "Logo oficial de EcoRecicla",
+
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(4.dp)
+                    .clip(
+                        RoundedCornerShape(24.dp)
+                    ),
+
+                contentScale = ContentScale.Fit
             )
         }
     }

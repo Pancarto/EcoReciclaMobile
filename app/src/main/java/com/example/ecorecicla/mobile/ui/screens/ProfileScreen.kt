@@ -3,6 +3,7 @@ package com.example.ecorecicla.mobile.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,14 +14,19 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
+import com.example.ecorecicla.mobile.R
 import com.example.ecorecicla.mobile.ui.components.EcoCerrarSesionDialog
 import java.text.NumberFormat
 import java.util.Locale
@@ -29,6 +35,7 @@ import java.util.Locale
 // ECORECICLA MOBILE
 // ARCHIVO: ProfileScreen.kt
 // ARQUITECTURA: MVVM y State Hoisting.
+// IDENTIDAD VISUAL: Logo oficial de EcoRecicla.
 // ======================================================
 
 private val PVerde = Color(0xFF166534)
@@ -44,7 +51,10 @@ private val PRojoClaro = Color(0xFFFDECEC)
 private val PDorado = Color(0xFFEBC76C)
 private val PAzul = Color(0xFF2563EB)
 
-// Formato numérico colombiano.
+// ======================================================
+// FORMATO NUMÉRICO COLOMBIANO
+// ======================================================
+
 private fun formatoPerfil(numero: Number): String {
     return NumberFormat
         .getNumberInstance(Locale("es", "CO"))
@@ -63,6 +73,42 @@ private fun inicialesPerfil(nombre: String): String {
         .map { it.first().uppercaseChar() }
         .joinToString("")
         .ifBlank { "EC" }
+}
+
+// ======================================================
+// COMPONENTE REUTILIZABLE: LOGO OFICIAL
+// Disponible sin conexión a Internet.
+// ======================================================
+
+@Composable
+private fun LogoPerfilEcoRecicla(
+    tamano: Dp = 48.dp,
+    radio: Dp = 14.dp,
+    elevacion: Dp = 3.dp
+) {
+
+    Surface(
+        modifier = Modifier.size(tamano),
+        shape = RoundedCornerShape(radio),
+        color = Color.White,
+        shadowElevation = elevacion
+    ) {
+
+        Image(
+            painter = painterResource(
+                id = R.drawable.logo_ecorecicla
+            ),
+
+            contentDescription = "Logo oficial de EcoRecicla",
+
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(3.dp)
+                .clip(RoundedCornerShape(radio)),
+
+            contentScale = ContentScale.Fit
+        )
+    }
 }
 
 // ======================================================
@@ -104,27 +150,47 @@ fun ProfileScreen(
         containerColor = PFondo,
 
         topBar = {
+
             TopAppBar(
+
                 title = {
-                    Column {
-                        Text(
-                            text = "EcoRecicla",
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = PVerde
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        // Logo oficial en el encabezado.
+                        LogoPerfilEcoRecicla(
+                            tamano = 43.dp,
+                            radio = 12.dp,
+                            elevacion = 2.dp
                         )
 
-                        Text(
-                            text = "MI ESPACIO PERSONAL",
-                            fontSize = 9.sp,
-                            letterSpacing = 0.6.sp,
-                            color = PGris
-                        )
+                        Spacer(Modifier.width(10.dp))
+
+                        Column {
+
+                            Text(
+                                text = "EcoRecicla",
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = PVerde
+                            )
+
+                            Text(
+                                text = "MI ESPACIO PERSONAL",
+                                fontSize = 9.sp,
+                                letterSpacing = 0.6.sp,
+                                color = PGris
+                            )
+                        }
                     }
                 },
 
                 navigationIcon = {
+
                     TextButton(onClick = onBackClick) {
+
                         Text(
                             text = "‹",
                             fontSize = 34.sp,
@@ -151,7 +217,10 @@ fun ProfileScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
 
-            // Encabezado.
+            // ==========================================
+            // ENCABEZADO PERSONAL
+            // ==========================================
+
             Column {
 
                 Text(
@@ -183,7 +252,10 @@ fun ProfileScreen(
 
             TarjetaIdentidadPerfil(nombreUsuario)
 
-            // Estadísticas reales desde SQLite.
+            // ==========================================
+            // ESTADÍSTICAS REALES DESDE SQLITE
+            // ==========================================
+
             Text(
                 text = "Mi impacto ambiental",
                 fontSize = 21.sp,
@@ -223,7 +295,10 @@ fun ProfileScreen(
                 correo = correo
             )
 
-            // Opciones de la cuenta.
+            // ==========================================
+            // OPCIONES DE LA CUENTA
+            // ==========================================
+
             Text(
                 text = "Mi cuenta",
                 fontSize = 21.sp,
@@ -290,7 +365,7 @@ fun ProfileScreen(
             }
 
             // ==========================================
-            // NUEVO MÓDULO WEB
+            // MÓDULO WEB Y SERVICIOS DIGITALES
             // ==========================================
 
             Text(
@@ -380,7 +455,10 @@ fun ProfileScreen(
 
             MensajeAmbientalPerfil()
 
-            // Cierre de sesión.
+            // ==========================================
+            // CIERRE DE SESIÓN
+            // ==========================================
+
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = PRojoClaro,
@@ -444,7 +522,10 @@ fun ProfileScreen(
                 }
             }
 
-            // Información institucional.
+            // ==========================================
+            // IDENTIDAD INSTITUCIONAL
+            // ==========================================
+
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -452,14 +533,31 @@ fun ProfileScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
+                // Logo oficial en el pie de página.
+                LogoPerfilEcoRecicla(
+                    tamano = 76.dp,
+                    radio = 20.dp,
+                    elevacion = 4.dp
+                )
+
+                Spacer(Modifier.height(12.dp))
+
                 Text(
-                    text = "♻ EcoRecicla Mobile",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    text = "EcoRecicla Mobile",
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = PVerde
                 )
 
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(5.dp))
+
+                Text(
+                    text = "Recicla · Gana · Transforma",
+                    fontSize = 11.sp,
+                    color = PGris
+                )
+
+                Spacer(Modifier.height(9.dp))
 
                 Text(
                     text = "Fundación Universitaria San Mateo",
@@ -479,7 +577,10 @@ fun ProfileScreen(
         }
     }
 
-    // Confirmación personalizada.
+    // ==============================================
+    // CONFIRMACIÓN PERSONALIZADA DE CIERRE DE SESIÓN
+    // ==============================================
+
     if (confirmarSalida) {
 
         EcoCerrarSesionDialog(
@@ -496,6 +597,7 @@ fun ProfileScreen(
         )
     }
 
+    // Información institucional.
     if (mostrarAcercaDe) {
 
         AcercaDeEcoReciclaDialog(
@@ -505,6 +607,7 @@ fun ProfileScreen(
         )
     }
 
+    // Control de errores del navegador externo.
     if (errorNavegador) {
 
         AlertDialog(
@@ -536,7 +639,8 @@ fun ProfileScreen(
 }
 
 // ======================================================
-// TARJETA DE IDENTIDAD
+// TARJETA DE IDENTIDAD PERSONAL
+// Conserva las iniciales del usuario como avatar.
 // ======================================================
 
 @Composable
@@ -977,6 +1081,7 @@ private fun MensajeAmbientalPerfil() {
 
 // ======================================================
 // ACERCA DE ECORECICLA
+// Ventana institucional con logo oficial.
 // ======================================================
 
 @Composable
@@ -1009,17 +1114,24 @@ private fun AcercaDeEcoReciclaDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
+                // ======================================
+                // LOGOTIPO OFICIAL
+                // ======================================
+
                 Box(
                     modifier = Modifier
-                        .size(91.dp)
-                        .background(PVerdeClaro, CircleShape),
+                        .size(130.dp)
+                        .background(
+                            PVerdeClaro,
+                            RoundedCornerShape(34.dp)
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
 
-                    Text(
-                        text = "♻",
-                        fontSize = 53.sp,
-                        color = PVerde
+                    LogoPerfilEcoRecicla(
+                        tamano = 108.dp,
+                        radio = 26.dp,
+                        elevacion = 6.dp
                     )
                 }
 
@@ -1052,6 +1164,7 @@ private fun AcercaDeEcoReciclaDialog(
 
                 Spacer(Modifier.height(18.dp))
 
+                // Información técnica de la aplicación.
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = PFondo,
@@ -1135,6 +1248,10 @@ private fun AcercaDeEcoReciclaDialog(
     }
 }
 
+// ======================================================
+// FILAS DE INFORMACIÓN TÉCNICA
+// ======================================================
+
 @Composable
 private fun FilaAcercaDe(
     titulo: String,
@@ -1163,3 +1280,8 @@ private fun FilaAcercaDe(
         )
     }
 }
+
+// ======================================================
+// FIN DEL ARCHIVO
+// ECORECICLA MOBILE
+// ======================================================
