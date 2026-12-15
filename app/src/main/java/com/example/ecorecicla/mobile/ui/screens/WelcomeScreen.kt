@@ -2,6 +2,7 @@ package com.example.ecorecicla.mobile.ui.screens
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,21 +13,26 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ecorecicla.mobile.R
 
 // ======================================================
 // ECORECICLA MOBILE
 // ARCHIVO: WelcomeScreen.kt
 // RESPONSABILIDAD: Bienvenida ecológica animada.
+// IDENTIDAD: Logo oficial de EcoRecicla.
 // ======================================================
 
 const val DURACION_BIENVENIDA = 3000L
@@ -131,7 +137,7 @@ fun WelcomeScreen(
         )
     }
 
-    // Movimiento suave de la ilustración.
+    // Movimiento suave de las ilustraciones.
     val movimiento = rememberInfiniteTransition(
         label = "Movimiento ecológico"
     )
@@ -139,7 +145,6 @@ fun WelcomeScreen(
     val flotacion by movimiento.animateFloat(
 
         initialValue = -7f,
-
         targetValue = 7f,
 
         animationSpec = infiniteRepeatable(
@@ -208,45 +213,18 @@ fun WelcomeScreen(
 
             ) {
 
-                // Identidad de EcoRecicla.
-                Row(
-                    verticalAlignment =
-                        Alignment.CenterVertically
-                ) {
+                // ======================================
+                // IDENTIDAD VISUAL OFICIAL
+                // ======================================
 
-                    Box(
-
-                        modifier = Modifier
-                            .size(48.dp)
-                            .background(
-                                Verde,
-                                RoundedCornerShape(14.dp)
-                            ),
-
-                        contentAlignment = Alignment.Center
-
-                    ) {
-
-                        Text(
-                            "♻",
-                            fontSize = 30.sp,
-                            color = Color.White
-                        )
-                    }
-
-                    Spacer(Modifier.width(12.dp))
-
-                    Text(
-                        "EcoRecicla",
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Verde
-                    )
-                }
+                IdentidadEcoRecicla()
 
                 Spacer(Modifier.height(38.dp))
 
-                // Ilustración ecológica animada.
+                // ======================================
+                // ILUSTRACIÓN ECOLÓGICA ANIMADA
+                // ======================================
+
                 Box(
 
                     modifier = Modifier
@@ -259,28 +237,62 @@ fun WelcomeScreen(
 
                 ) {
 
+                    // Conservamos las ilustraciones originales.
                     IlustracionEcologica(indice)
 
+                    // La primera variante utiliza el logo oficial
+                    // en lugar del símbolo genérico de reciclaje.
                     if (indice == 0) {
 
-                        Text(
-                            "♻",
-                            fontSize = 100.sp,
-                            color = Verde
-                        )
+                        Surface(
+
+                            modifier = Modifier.size(130.dp),
+
+                            shape = RoundedCornerShape(30.dp),
+
+                            color = Color.White,
+
+                            shadowElevation = 8.dp
+
+                        ) {
+
+                            Image(
+
+                                painter = painterResource(
+                                    id = R.drawable.logo_ecorecicla
+                                ),
+
+                                contentDescription =
+                                    "Logo oficial de EcoRecicla",
+
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(5.dp)
+                                    .clip(
+                                        RoundedCornerShape(25.dp)
+                                    ),
+
+                                contentScale = ContentScale.Fit
+                            )
+                        }
                     }
                 }
 
                 Spacer(Modifier.height(28.dp))
 
-                // Saludo personalizado.
+                // ======================================
+                // SALUDO PERSONALIZADO
+                // ======================================
+
                 nombreUsuario
                     ?.trim()
                     ?.takeIf { it.isNotEmpty() }
                     ?.let { nombre ->
 
                         Text(
-                            "¡Bienvenido, ${nombre.substringBefore(" ")}!",
+                            text = "¡Bienvenido, ${
+                                nombre.substringBefore(" ")
+                            }!",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
                             color = Verde
@@ -311,7 +323,10 @@ fun WelcomeScreen(
 
                 Spacer(Modifier.height(26.dp))
 
-                // Consejo ambiental.
+                // ======================================
+                // CONSEJO AMBIENTAL
+                // ======================================
+
                 Surface(
 
                     modifier = Modifier.fillMaxWidth(),
@@ -332,7 +347,7 @@ fun WelcomeScreen(
                     ) {
 
                         Text(
-                            "💡",
+                            text = "💡",
                             fontSize = 28.sp
                         )
 
@@ -343,7 +358,7 @@ fun WelcomeScreen(
                         ) {
 
                             Text(
-                                "Consejo ecológico",
+                                text = "Consejo ecológico",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Verde
@@ -352,7 +367,7 @@ fun WelcomeScreen(
                             Spacer(Modifier.height(5.dp))
 
                             Text(
-                                escena.consejo,
+                                text = escena.consejo,
                                 fontSize = 13.sp,
                                 lineHeight = 19.sp,
                                 color = Verde
@@ -363,7 +378,10 @@ fun WelcomeScreen(
 
                 Spacer(Modifier.height(34.dp))
 
-                // Barra de progreso animada.
+                // ======================================
+                // BARRA DE PROGRESO ANIMADA
+                // ======================================
+
                 Box(
 
                     modifier = Modifier
@@ -393,7 +411,7 @@ fun WelcomeScreen(
                 Spacer(Modifier.height(14.dp))
 
                 Text(
-                    "Preparando tu experiencia...",
+                    text = "Preparando tu experiencia...",
                     fontSize = 13.sp,
                     color = Color(0xFF526259)
                 )
@@ -401,7 +419,7 @@ fun WelcomeScreen(
                 Spacer(Modifier.height(26.dp))
 
                 Text(
-                    "Recicla · Gana · Transforma",
+                    text = "Recicla · Gana · Transforma",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = Verde
@@ -412,9 +430,81 @@ fun WelcomeScreen(
 }
 
 // ======================================================
+// IDENTIDAD VISUAL DE ECORECICLA
+// Utiliza el recurso gráfico almacenado en drawable.
+// No requiere conexión a Internet.
+// ======================================================
+
+@Composable
+private fun IdentidadEcoRecicla() {
+
+    Row(
+
+        verticalAlignment = Alignment.CenterVertically,
+
+        horizontalArrangement = Arrangement.Center
+
+    ) {
+
+        // Contenedor del logo oficial.
+        Surface(
+
+            modifier = Modifier.size(66.dp),
+
+            shape = RoundedCornerShape(17.dp),
+
+            color = Color.White,
+
+            shadowElevation = 5.dp
+
+        ) {
+
+            Image(
+
+                painter = painterResource(
+                    id = R.drawable.logo_ecorecicla
+                ),
+
+                contentDescription = "Logo de EcoRecicla",
+
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(3.dp)
+                    .clip(RoundedCornerShape(14.dp)),
+
+                contentScale = ContentScale.Fit
+            )
+        }
+
+        Spacer(Modifier.width(13.dp))
+
+        // Nombre e identidad de la aplicación.
+        Column {
+
+            Text(
+                text = "EcoRecicla",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Verde
+            )
+
+            Spacer(Modifier.height(3.dp))
+
+            Text(
+                text = "RECICLA, GANA Y TRANSFORMA",
+                fontSize = 9.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.6.sp,
+                color = Color(0xFF526259)
+            )
+        }
+    }
+}
+
+// ======================================================
 // ILUSTRACIONES VECTORIALES
 // Dibujadas directamente con Canvas.
-// No requieren imágenes externas ni conexión a internet.
+// No requieren conexión a Internet.
 // ======================================================
 
 @Composable
@@ -469,7 +559,10 @@ private fun IlustracionEcologica(
 
         when (variante) {
 
-            // 1. Símbolo de reciclaje.
+            // ==================================
+            // 1. LOGO OFICIAL DE ECORECICLA
+            // ==================================
+
             0 -> {
 
                 drawCircle(
@@ -479,7 +572,10 @@ private fun IlustracionEcologica(
                 )
             }
 
-            // 2. Árbol ecológico.
+            // ==================================
+            // 2. ÁRBOL ECOLÓGICO
+            // ==================================
+
             1 -> {
 
                 drawRoundRect(
@@ -513,7 +609,10 @@ private fun IlustracionEcologica(
                 )
             }
 
-            // 3. Planeta Tierra estilizado.
+            // ==================================
+            // 3. PLANETA TIERRA
+            // ==================================
+
             2 -> {
 
                 drawCircle(
@@ -556,7 +655,10 @@ private fun IlustracionEcologica(
                 )
             }
 
-            // 4. Regalo y recompensas.
+            // ==================================
+            // 4. REGALOS Y RECOMPENSAS
+            // ==================================
+
             3 -> {
 
                 drawRoundRect(
@@ -590,7 +692,10 @@ private fun IlustracionEcologica(
                 )
             }
 
-            // 5. Planta en crecimiento.
+            // ==================================
+            // 5. PLANTA EN CRECIMIENTO
+            // ==================================
+
             4 -> {
 
                 drawOval(
@@ -652,7 +757,10 @@ private fun IlustracionEcologica(
                 )
             }
 
-            // 6. Gota de agua.
+            // ==================================
+            // 6. GOTA DE AGUA
+            // ==================================
+
             5 -> {
 
                 val gota = Path().apply {

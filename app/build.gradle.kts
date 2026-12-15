@@ -20,23 +20,28 @@ android {
         minSdk = 26
         targetSdk = 37
 
-        // Versión inicial del aplicativo.
-        versionCode = 1
-        versionName = "1.0"
+        // Version corregida del aplicativo.
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+
         release {
+
+            // Desactivar la minificacion de codigo.
+            isMinifyEnabled = false
+
+            // Desactivar la eliminacion de recursos.
+            isShrinkResources = false
+
+            // Desactivar la optimizacion que posiblemente
+            // provoca el IllegalAccessError en Android.
             optimization {
-                enable = true
-                packageScope = setOf(
-                    "androidx.**",
-                    "kotlin.**",
-                    "kotlinx.**"
-                )
+                enable = false
             }
         }
     }
@@ -69,14 +74,14 @@ dependencies {
     // Iconos para las interfaces.
     implementation(libs.androidx.material.icons.extended)
 
-    // Navegación entre pantallas.
+    // Navegacion entre pantallas.
     implementation(libs.androidx.navigation.compose)
 
-    // Gestión de estados y ciclo de vida.
+    // Gestion de estados y ciclo de vida.
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
 
-    // Comunicación con el backend Flask.
+    // Comunicacion con el backend Flask.
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp.logging)
@@ -84,10 +89,10 @@ dependencies {
     // Persistencia local.
     implementation(libs.androidx.datastore.preferences)
 
-    // Carga de imágenes de recompensas.
+    // Carga de imagenes de recompensas.
     implementation(libs.coil.compose)
 
-    // Operaciones asíncronas.
+    // Operaciones asincronas.
     implementation(libs.kotlinx.coroutines.android)
 
     // Pruebas unitarias.

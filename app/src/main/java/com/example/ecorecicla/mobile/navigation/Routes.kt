@@ -30,4 +30,11 @@ sealed class Routes(val route: String) {
 
     // Perfil independiente del usuario.
     object Profile : Routes("profile")
+
+    // ==================================================
+    // MÓDULO WEB - LABORATORIO UNIDAD 3
+    // ==================================================
+
+    // Centro de ayuda mediante AndroidView y WebView.
+    object PortalWeb : Routes("portal_web")
 }

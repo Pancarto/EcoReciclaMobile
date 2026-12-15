@@ -1,5 +1,10 @@
 package com.example.ecorecicla.mobile.ui.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.ecorecicla.mobile.R
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -236,22 +241,23 @@ fun FarewellScreen(
                         Alignment.CenterVertically
                 ) {
 
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .background(
-                                Verde,
-                                RoundedCornerShape(14.dp)
-                            ),
-
-                        contentAlignment =
-                            Alignment.Center
+                    // Logotipo oficial de EcoRecicla.
+                    Surface(
+                        modifier = Modifier.size(64.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        shadowElevation = 5.dp
                     ) {
-
-                        Text(
-                            text = "♻",
-                            fontSize = 30.sp,
-                            color = Color.White
+                        Image(
+                            painter = painterResource(
+                                id = R.drawable.logo_ecorecicla
+                            ),
+                            contentDescription = "Logo oficial de EcoRecicla",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(4.dp)
+                                .clip(RoundedCornerShape(14.dp)),
+                            contentScale = ContentScale.Fit
                         )
                     }
 
