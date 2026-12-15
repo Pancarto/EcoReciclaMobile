@@ -25,3 +25,9 @@ secrets.properties
 .idea/
 *.apk
 *.aab
+
+# Archivos de distribucion y firma
+/app/release/
+*.jks
+*.keystore
+local.properties
