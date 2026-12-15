@@ -1,304 +1,917 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <!-- Adaptación a dispositivos móviles -->
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <meta name="color-scheme" content="light dark">
 
     <title>Centro de ayuda | EcoRecicla</title>
 
     <style>
-
         /* =========================================
-           IDENTIDAD VISUAL ECORECICLA
+           ECORECICLA MOBILE - TALLER WEB 2.0
+           Paleta sincronizada con Color.kt
            ========================================= */
 
         :root {
-            --verde: #166534;
-            --verde-oscuro: #103d29;
-            --verde-claro: #e4f2e8;
-            --fondo: #f4f7f5;
-            --blanco: #ffffff;
-            --texto: #172b21;
-            --gris: #718078;
-            --borde: #dce6df;
+            color-scheme: light;
+
+            --primario: #166534;
+            --secundario: #22C55E;
+            --verde-oscuro: #14532D;
+            --verde-claro: #DCFCE7;
+            --acento: #86EFAC;
+
+            --fondo: #F4F8F5;
+            --superficie: #FFFFFF;
+            --superficie-variante: #E7EFE9;
+
+            --texto: #17251D;
+            --texto-secundario: #52645A;
+            --borde: #B9C9BE;
+
+            --blanco: #FFFFFF;
+            --exito: #15803D;
+            --error: #DC2626;
+            --advertencia: #F59E0B;
+
+            --fondo-error: #FEE2E2;
+            --fondo-exito: #DCFCE7;
+
+            --radio: 1.25rem;
+            --sombra: 0 4px 18px rgba(0,0,0,0.04);
         }
 
         * {
             box-sizing: border-box;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
         body {
             margin: 0;
             background: var(--fondo);
-            font-family: Arial, sans-serif;
             color: var(--texto);
+            font-family: Roboto, Arial, sans-serif;
             line-height: 1.5;
         }
 
-        /* Encabezado principal */
+        /* =========================================
+           ENCABEZADO PRINCIPAL
+           ========================================= */
 
         .encabezado {
             background: linear-gradient(
                 135deg,
-                #103d29,
-                #23834d
+                #14532D,
+                #166534
             );
-            color: white;
-            padding: 30px 22px;
-            border-radius: 0 0 30px 30px;
+            color: #FFFFFF;
+            padding: 1.8rem 1.4rem;
+            border-radius: 0 0 2rem 2rem;
         }
 
         .marca {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.8rem;
         }
 
         .logo {
-            width: 48px;
-            height: 48px;
-            border-radius: 15px;
-            background: rgba(255,255,255,0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            width: 3.2rem;
+            height: 3.2rem;
+            border-radius: 1rem;
+            background: rgba(255,255,255,0.15);
+            font-size: 1.9rem;
+            flex-shrink: 0;
         }
 
         .marca h2 {
             margin: 0;
-            font-size: 23px;
+            font-size: 1.5rem;
         }
 
         .marca small {
-            font-size: 10px;
-            letter-spacing: 1px;
+            font-size: 0.65rem;
+            letter-spacing: 0.08rem;
         }
 
         .encabezado h1 {
-            margin: 28px 0 8px;
-            font-size: 28px;
+            margin: 1.7rem 0 0.5rem;
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            line-height: 1.2;
         }
 
         .encabezado p {
-            font-size: 14px;
-            opacity: 0.85;
+            font-size: 0.9rem;
+            opacity: 0.9;
             margin-bottom: 0;
-        }
-
-        /* Contenedor principal */
-
-        main {
-            max-width: 600px;
-            margin: auto;
-            padding: 20px;
         }
 
         .etiqueta {
             display: inline-block;
             background: var(--verde-claro);
-            color: var(--verde);
-            border-radius: 20px;
-            padding: 7px 13px;
-            font-size: 11px;
+            color: var(--primario);
+            border-radius: 2rem;
+            padding: 0.5rem 0.85rem;
+            font-size: 0.7rem;
             font-weight: bold;
         }
 
-        /* Tarjetas */
-
-        .tarjeta {
-            background: white;
-            border: 1px solid var(--borde);
-            border-radius: 22px;
-            padding: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-
-        .tarjeta h2 {
-            margin-top: 0;
-            font-size: 20px;
-        }
-
-        .descripcion {
-            color: var(--gris);
-            font-size: 13px;
+        .etiqueta-hero {
+            display: inline-block;
+            margin-top: 1.2rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.45rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
         }
 
         /* =========================================
-           CONTROLES TÁCTILES WEB
+           CONTENEDORES RESPONSIVE
+           ========================================= */
+
+        main {
+            width: 100%;
+            max-width: 64rem;
+            margin: auto;
+            padding: 1.1rem;
+        }
+
+        .tarjeta {
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: var(--radio);
+            padding: 1.2rem;
+            margin-bottom: 1.1rem;
+            box-shadow: var(--sombra);
+            min-width: 0;
+        }
+
+        .tarjeta h2 {
+            font-size: 1.2rem;
+            margin: 0 0 0.5rem;
+        }
+
+        .descripcion {
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+
+        .columnas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .columnas > section {
+            flex: 1 1 19rem;
+            min-width: 0;
+        }
+
+        /* =========================================
+           CONTROLES TÁCTILES
+           Área mínima de 48 píxeles CSS
            ========================================= */
 
         label {
             display: block;
-            font-size: 13px;
+            font-size: 0.85rem;
             font-weight: bold;
-            margin-bottom: 8px;
+            margin-bottom: 0.5rem;
         }
 
         .campo {
-            margin-top: 20px;
+            margin-top: 1.2rem;
         }
 
         input[type="text"],
+        input[type="search"],
         select {
             width: 100%;
-            min-height: 52px;
-            padding: 13px;
+            min-height: 3.25rem;
+            padding: 0.8rem;
             border: 1px solid var(--borde);
-            border-radius: 13px;
-            background: white;
-            font-family: inherit;
-            font-size: 16px;
+            border-radius: 0.85rem;
+            background: var(--superficie);
             color: var(--texto);
+            font-family: inherit;
+            font-size: 1rem;
         }
 
         input:focus,
-        select:focus {
-            outline: 2px solid #23834d;
-            border-color: var(--verde);
+        select:focus,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--secundario);
+            outline-offset: 2px;
         }
 
-        /* Casilla de verificación */
-
-        .confirmacion {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--verde-claro);
-            border-radius: 13px;
-            padding: 14px;
-            margin-top: 20px;
-            min-height: 48px;
+        input::placeholder {
+            color: var(--texto-secundario);
         }
-
-        .confirmacion input {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-            accent-color: var(--verde);
-        }
-
-        .confirmacion label {
-            margin: 0;
-            font-size: 12px;
-            font-weight: normal;
-        }
-
-        /* Botones con área táctil amplia */
 
         button {
+            min-height: 48px;
             width: 100%;
-            min-height: 52px;
+            padding: 0.75rem 1rem;
             border: none;
-            border-radius: 13px;
-            background: var(--verde);
-            color: white;
-            font-size: 15px;
+            border-radius: 0.85rem;
+            background: var(--primario);
+            color: var(--blanco);
+            font-family: inherit;
+            font-size: 0.9rem;
             font-weight: bold;
-            margin-top: 18px;
-            padding: 12px;
             cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.12s,
+                        background 0.15s;
         }
 
         button:active {
-            background: var(--verde-oscuro);
             transform: scale(0.98);
         }
 
         .boton-secundario {
             background: var(--verde-claro);
-            color: var(--verde);
+            color: var(--primario);
         }
 
-        /* Retroalimentación visual */
+        .boton-contorno {
+            background: transparent;
+            color: var(--primario);
+            border: 1px solid var(--borde);
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .acciones button {
+            flex: 1 1 8rem;
+        }
+
+        /* =========================================
+           BUSCADOR WEB 2.0
+           ========================================= */
+
+        .buscador {
+            margin-top: 1.2rem;
+        }
+
+        .estadisticas {
+            display: flex;
+            gap: 0.65rem;
+            margin: 1rem 0;
+        }
+
+        .estadistica {
+            flex: 1;
+            min-width: 0;
+            background: var(--superficie-variante);
+            padding: 0.85rem;
+            border-radius: 0.9rem;
+        }
+
+        .estadistica strong {
+            display: block;
+            font-size: 1.45rem;
+            color: var(--primario);
+        }
+
+        .estadistica span {
+            font-size: 0.7rem;
+            color: var(--texto-secundario);
+        }
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .filtros button {
+            flex: 1 1 7rem;
+        }
+
+        .filtro-activo {
+            background: var(--primario);
+            color: var(--blanco);
+        }
+
+        .filtro-inactivo {
+            background: var(--superficie-variante);
+            color: var(--texto);
+        }
+
+        /* =========================================
+           TARJETAS DINÁMICAS
+           ========================================= */
+
+        .lista-ayuda {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .item-ayuda {
+            flex: 1 1 15rem;
+            min-width: 0;
+            border: 1px solid var(--borde);
+            background: var(--superficie);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .item-encabezado {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .item-icono {
+            width: 2.8rem;
+            height: 2.8rem;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--verde-claro);
+            border-radius: 0.85rem;
+            font-size: 1.4rem;
+        }
+
+        .item-titulo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-titulo h3 {
+            font-size: 0.95rem;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .item-titulo span {
+            font-size: 0.7rem;
+            color: var(--texto-secundario);
+        }
+
+        .item-ayuda p {
+            color: var(--texto-secundario);
+            font-size: 0.82rem;
+            margin: 0.9rem 0;
+        }
+
+        .favorito {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            background: var(--superficie-variante);
+            color: var(--texto-secundario);
+            font-size: 1.5rem;
+            padding: 0;
+        }
+
+        .favorito.activo {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .sin-resultados {
+            text-align: center;
+            padding: 1.8rem 0.8rem;
+            color: var(--texto-secundario);
+        }
+
+        .sin-resultados strong {
+            display: block;
+            color: var(--texto);
+            margin-bottom: 0.5rem;
+        }
+
+        /* =========================================
+           FORMULARIO ORIGINAL
+           ========================================= */
+
+        .confirmacion {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--verde-claro);
+            padding: 0.85rem;
+            border-radius: 0.85rem;
+            margin-top: 1.2rem;
+            min-height: 48px;
+            cursor: pointer;
+        }
+
+        .confirmacion input {
+            width: 1.5rem;
+            height: 1.5rem;
+            flex-shrink: 0;
+            accent-color: var(--primario);
+        }
+
+        .confirmacion span {
+            font-size: 0.8rem;
+            color: var(--primario);
+        }
 
         .resultado {
-            display: none;
-            padding: 15px;
-            margin-top: 18px;
-            border-radius: 13px;
-            font-size: 13px;
+            padding: 0.9rem;
+            margin-top: 1rem;
+            border-radius: 0.8rem;
+            font-size: 0.82rem;
             overflow-wrap: anywhere;
         }
 
         .exito {
-            background: #e4f2e8;
-            color: #166534;
-            border: 1px solid #b8dcc3;
+            background: var(--fondo-exito);
+            color: var(--exito);
         }
 
         .error {
-            background: #fdecec;
-            color: #b91c1c;
-            border: 1px solid #efb8b8;
+            background: var(--fondo-error);
+            color: var(--error);
         }
 
-        /* Preguntas frecuentes */
+        /* =========================================
+           PREGUNTAS FRECUENTES
+           ========================================= */
 
         details {
             border-bottom: 1px solid var(--borde);
-            padding: 8px 0;
+            padding: 0.4rem 0;
         }
 
         summary {
             min-height: 48px;
-            padding: 12px 0;
-            font-size: 14px;
+            padding: 0.8rem 0;
+            color: var(--primario);
             font-weight: bold;
+            font-size: 0.85rem;
             cursor: pointer;
-            color: var(--verde);
         }
 
         details p {
-            color: var(--gris);
-            font-size: 13px;
+            color: var(--texto-secundario);
+            font-size: 0.82rem;
         }
 
-        /* Información técnica */
+        /* =========================================
+           DIAGNÓSTICO TÉCNICO
+           ========================================= */
 
         .dato-tecnico {
-            background: var(--fondo);
-            padding: 14px;
-            border-radius: 12px;
-            margin-top: 12px;
+            background: var(--superficie-variante);
+            padding: 0.9rem;
+            border-radius: 0.8rem;
+            margin-top: 0.75rem;
         }
 
         .dato-tecnico strong {
-            font-size: 12px;
-            color: var(--verde);
+            font-size: 0.75rem;
+            color: var(--primario);
         }
 
         .dato-tecnico p {
-            font-size: 12px;
+            font-size: 0.75rem;
             overflow-wrap: anywhere;
-            margin-bottom: 0;
+            margin: 0.4rem 0 0;
+        }
+
+        .nota {
+            padding: 0.9rem;
+            background: var(--superficie-variante);
+            border-radius: 0.85rem;
+            color: var(--texto-secundario);
+            font-size: 0.75rem;
+            margin-top: 1rem;
         }
 
         footer {
             text-align: center;
-            color: var(--gris);
-            font-size: 11px;
-            padding: 15px 20px 30px;
+            color: var(--texto-secundario);
+            font-size: 0.75rem;
+            padding: 1rem 1rem 2rem;
         }
 
         footer strong {
-            color: var(--verde);
+            color: var(--primario);
         }
 
-    </style>
+        /* =========================================
+           MEDIA QUERY 1
+           Pantallas pequeñas
+           ========================================= */
 
+        @media (max-width: 380px) {
+
+            main {
+                padding: 0.75rem;
+            }
+
+            .encabezado {
+                padding: 1.3rem 1rem;
+            }
+
+            .tarjeta {
+                padding: 0.9rem;
+            }
+
+            .item-ayuda {
+                flex-basis: 100%;
+            }
+
+            .estadistica {
+                padding: 0.65rem;
+            }
+
+            .item-titulo h3 {
+                font-size: 0.85rem;
+            }
+
+            .acciones button {
+                flex-basis: 100%;
+            }
+        }
+
+        /* =========================================
+           MEDIA QUERY 2
+           Pantallas horizontales y amplias
+           ========================================= */
+
+        @media (min-width: 600px) {
+
+            main {
+                padding: 1.5rem;
+            }
+
+            .encabezado {
+                padding: 2rem 5vw;
+            }
+
+            .item-ayuda {
+                flex-basis: calc(50% - 0.8rem);
+            }
+
+            .estadisticas {
+                max-width: 30rem;
+            }
+        }
+
+        @media (orientation: landscape)
+               and (max-height: 500px) {
+
+            .encabezado {
+                padding: 1rem 1.5rem;
+            }
+
+            .encabezado h1 {
+                margin-top: 0.8rem;
+                font-size: 1.5rem;
+            }
+
+            .item-ayuda {
+                flex-basis: calc(50% - 0.8rem);
+            }
+        }
+
+        /* =========================================
+           MEDIA QUERY 3
+           Modo oscuro sincronizado con Color.kt
+           ========================================= */
+
+        @media (prefers-color-scheme: dark) {
+
+            :root {
+                color-scheme: dark;
+
+                --primario: #86EFAC;
+                --secundario: #22C55E;
+                --verde-oscuro: #14532D;
+                --verde-claro: #26382C;
+
+                --fondo: #101A14;
+                --superficie: #19271E;
+                --superficie-variante: #26382C;
+
+                --texto: #E4F0E7;
+                --texto-secundario: #B8C9BD;
+                --borde: #829589;
+
+                --blanco: #14532D;
+                --exito: #86EFAC;
+                --error: #FCA5A5;
+
+                --fondo-exito: #14532D;
+                --fondo-error: #7F1D1D;
+
+                --sombra: none;
+            }
+
+            .favorito.activo {
+                background: #422D12;
+                color: #FCD34D;
+            }
+        }
+
+        /* Accesibilidad: reducir animaciones */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                transition: none !important;
+            }
+        }
+    /* =========================================
+   ECORECICLA WEB 2.0
+   CORRECCIÓN RESPONSIVE DE TARJETAS
+   ========================================= */
+
+/* Evitar desbordamientos horizontales */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Distribución adaptable de las tarjetas */
+.lista-ayuda {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Tarjetas individuales */
+.item-ayuda {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 1.2rem;
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    gap: 0.85rem;
+}
+
+/* Encabezado: icono, título y favorito */
+.item-encabezado {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+}
+
+/* Icono de cada categoría */
+.item-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    background: var(--verde-claro);
+    font-size: 1.4rem;
+}
+
+/* Contenedor del título */
+.item-titulo {
+    width: 100%;
+    min-width: 0;
+    writing-mode: horizontal-tb;
+}
+
+/* Evitar títulos con letras verticales */
+.item-titulo h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--texto);
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    writing-mode: horizontal-tb;
+}
+
+/* Categoría de la tarjeta */
+.item-titulo span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--texto-secundario);
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Botón de favoritos */
+.favorito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    background: var(--superficie-variante);
+    color: var(--texto-secundario);
+}
+
+/* Favorito seleccionado */
+.favorito.activo {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+/* Descripción de cada tema */
+.item-ayuda p {
+    width: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Botón de comunicación con Android */
+.item-ayuda > .boton-secundario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    border-radius: 12px;
+}
+
+/* Contenedores principales */
+.columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.columnas > section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Filtros del buscador */
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.filtros button {
+    width: 100%;
+    min-width: 0;
+    padding: 0.7rem 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* Estadísticas del buscador */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.estadistica {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   PANTALLAS MUY PEQUEÑAS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    main {
+        padding: 0.65rem;
+    }
+
+    .tarjeta {
+        padding: 0.75rem;
+    }
+
+    .item-ayuda {
+        padding: 0.75rem;
+    }
+
+    .item-encabezado {
+        grid-template-columns: minmax(0, 1fr) 48px;
+        gap: 0.5rem;
+    }
+
+    .item-icono {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .favorito {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .item-titulo {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .item-titulo h3 {
+        font-size: 0.95rem;
+    }
+
+    .filtros {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =========================================
+   TABLETAS Y PANTALLAS AMPLIAS
+   ========================================= */
+
+@media (min-width: 700px) {
+
+    .lista-ayuda {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .columnas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .item-ayuda {
+        padding: 1.2rem;
+    }
+}
+
+/* =========================================
+   COMPATIBILIDAD CON MODO OSCURO
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .item-ayuda {
+        background: var(--superficie);
+        border-color: var(--borde);
+    }
+
+    .favorito.activo {
+        background: #422D12;
+        color: #FCD34D;
+    }
+
+    .item-titulo h3 {
+        color: var(--texto);
+    }
+
+    .item-ayuda p {
+        color: var(--texto-secundario);
+    }
+}
+    </style>
 </head>
 
 <body>
 
-<!-- ENCABEZADO DEL PORTAL -->
+<!-- =========================================
+     ENCABEZADO
+     ========================================= -->
 
 <header class="encabezado">
 
@@ -316,227 +929,370 @@
     <h1>Centro de ayuda</h1>
 
     <p>
-        Estamos contigo para resolver tus dudas
-        y construir un futuro más sostenible.
+        Encuentra respuestas, guarda tus temas favoritos
+        y descubre todo lo que puedes hacer en EcoRecicla.
     </p>
+
+    <span class="etiqueta-hero">
+        Centro de ayuda interactivo
+    </span>
 
 </header>
 
 <main>
 
-    <!-- Identificación del recurso local -->
-
     <p class="etiqueta">
-        ● Portal integrado · Recurso local
+        ● Portal integrado · Web 2.0
     </p>
 
-    <!-- FORMULARIO CON LOS CUATRO CONTROLES -->
+    <!-- =====================================
+         BUSCADOR DINÁMICO
+         ===================================== -->
 
     <section class="tarjeta">
 
-        <h2>¿Cómo podemos ayudarte?</h2>
+        <h2>¿Qué necesitas consultar?</h2>
 
         <p class="descripcion">
-            Escribe tu consulta y selecciona
-            el tema relacionado.
+            Explora los servicios de EcoRecicla
+            y encuentra ayuda al instante.
         </p>
 
-        <form id="formulario">
+        <div class="buscador">
 
-            <!-- CONTROL 1: CAMPO DE TEXTO -->
+            <label for="busqueda">
+                Buscar un tema
+            </label>
 
-            <div class="campo">
+            <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Ej. premios, reciclaje, puntos..."
+                    maxlength="100"
+                    autocomplete="off">
 
-                <label for="consulta">
-                    Escribe tu consulta
-                </label>
+        </div>
 
-                <input
-                        type="text"
-                        id="consulta"
-                        placeholder="Ej. ¿Cómo reclamo un premio?"
-                        maxlength="200"
-                        autocomplete="off">
+        <div class="estadisticas">
 
-            </div>
+            <div class="estadistica">
 
-            <!-- CONTROL 2: LISTA DESPLEGABLE -->
+                <strong id="totalResultados">0</strong>
 
-            <div class="campo">
-
-                <label for="categoria">
-                    Categoría de ayuda
-                </label>
-
-                <select id="categoria">
-
-                    <option value="">
-                        Selecciona una categoría
-                    </option>
-
-                    <option value="Reciclaje">
-                        Registro de reciclaje
-                    </option>
-
-                    <option value="EcoPuntos">
-                        Saldo y EcoPuntos
-                    </option>
-
-                    <option value="Recompensas">
-                        Catálogo de recompensas
-                    </option>
-
-                    <option value="Canjes">
-                        Canjes y códigos ECO#
-                    </option>
-
-                    <option value="Cuenta">
-                        Mi cuenta y perfil
-                    </option>
-
-                    <option value="Soporte">
-                        Soporte técnico
-                    </option>
-
-                </select>
+                <span>Resultados encontrados</span>
 
             </div>
 
-            <!-- CONTROL 3: CHECKBOX -->
+            <div class="estadistica">
 
-            <div class="confirmacion">
+                <strong id="totalFavoritos">0</strong>
 
-                <input
-                        type="checkbox"
-                        id="confirmar">
-
-                <label for="confirmar">
-                    Confirmo que la información
-                    ingresada es correcta.
-                </label>
+                <span>Temas favoritos</span>
 
             </div>
 
-            <!-- CONTROL 4: BOTÓN DE ACCIÓN -->
+        </div>
 
-            <button type="submit">
-                Consultar ayuda
-            </button>
-
-            <!-- RESPUESTA DINÁMICA JAVASCRIPT -->
-
-            <div
-                    id="resultado"
-                    class="resultado"
-                    role="status"
-                    aria-live="polite">
-            </div>
+        <div class="filtros">
 
             <button
                     type="button"
-                    class="boton-secundario"
-                    onclick="limpiarFormulario()">
+                    id="filtroTodos"
+                    class="filtro-activo"
+                    aria-pressed="true">
 
-                Limpiar consulta
+                Todos los temas
 
             </button>
 
-        </form>
+            <button
+                    type="button"
+                    id="filtroFavoritos"
+                    class="filtro-inactivo"
+                    aria-pressed="false">
+
+                ★ Mis favoritos
+
+            </button>
+
+        </div>
+
+        <!-- JavaScript actualiza este contenedor
+             sin recargar la página. -->
+
+        <div
+                id="listaAyuda"
+                class="lista-ayuda"
+                aria-live="polite">
+        </div>
+
+        <div
+                id="sinResultados"
+                class="sin-resultados"
+                hidden>
+
+            <strong>No encontramos resultados</strong>
+
+            Prueba con otra palabra o cambia el filtro.
+
+        </div>
+
+        <div
+                id="resultadoBridge"
+                class="resultado"
+                role="status"
+                aria-live="polite"
+                hidden>
+        </div>
+
+        <div class="nota">
+
+            Tus favoritos se guardan en este dispositivo.
+            Puedes consultarlos incluso sin Internet.
+
+        </div>
 
     </section>
 
-    <!-- PREGUNTAS FRECUENTES -->
+    <div class="columnas">
 
-    <section class="tarjeta">
+        <!-- =================================
+             FORMULARIO DE AYUDA ORIGINAL
+             ================================= -->
 
-        <h2>Preguntas frecuentes</h2>
+        <section class="tarjeta">
 
-        <p class="descripcion">
-            Conoce cómo funciona EcoRecicla.
-        </p>
+            <h2>Consulta personalizada</h2>
 
-        <details>
-
-            <summary>
-                ¿Cómo gano EcoPuntos?
-            </summary>
-
-            <p>
-                Registra tus materiales reciclables
-                indicando su tipo y peso.
-                La aplicación calcula los puntos
-                correspondientes.
+            <p class="descripcion">
+                Escribe tu consulta y selecciona
+                el tema relacionado.
             </p>
 
-        </details>
+            <form id="formulario">
 
-        <details>
+                <div class="campo">
 
-            <summary>
-                ¿Cómo canjeo una recompensa?
-            </summary>
+                    <label for="consulta">
+                        Escribe tu consulta
+                    </label>
 
-            <p>
-                Ingresa al catálogo de premios,
-                selecciona una recompensa disponible
-                y confirma el canje utilizando
-                tus EcoPuntos.
+                    <input
+                            type="text"
+                            id="consulta"
+                            placeholder="Ej. ¿Cómo reclamo un premio?"
+                            maxlength="200"
+                            autocomplete="off">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="categoria">
+                        Categoría de ayuda
+                    </label>
+
+                    <select id="categoria">
+
+                        <option value="">
+                            Selecciona una categoría
+                        </option>
+
+                        <option value="Reciclaje">
+                            Registro de reciclaje
+                        </option>
+
+                        <option value="EcoPuntos">
+                            Saldo y EcoPuntos
+                        </option>
+
+                        <option value="Recompensas">
+                            Catálogo de recompensas
+                        </option>
+
+                        <option value="Canjes">
+                            Canjes y códigos ECO#
+                        </option>
+
+                        <option value="Cuenta">
+                            Mi cuenta y perfil
+                        </option>
+
+                        <option value="Soporte">
+                            Soporte técnico
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <label
+                        class="confirmacion"
+                        for="confirmar">
+
+                    <input
+                            type="checkbox"
+                            id="confirmar">
+
+                    <span>
+                        Confirmo que la información
+                        ingresada es correcta.
+                    </span>
+
+                </label>
+
+                <div class="acciones">
+
+                    <button type="submit">
+                        Consultar ayuda
+                    </button>
+
+                    <button
+                            type="button"
+                            class="boton-secundario"
+                            id="limpiarConsulta">
+
+                        Limpiar
+
+                    </button>
+
+                </div>
+
+                <div
+                        id="resultado"
+                        class="resultado"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- =================================
+             PREGUNTAS FRECUENTES
+             ================================= -->
+
+        <section class="tarjeta">
+
+            <h2>Preguntas frecuentes</h2>
+
+            <p class="descripcion">
+                Conoce cómo funciona EcoRecicla.
             </p>
 
-        </details>
+            <details>
 
-        <details>
+                <summary>
+                    ¿Cómo gano EcoPuntos?
+                </summary>
 
-            <summary>
-                ¿Para qué sirve el código ECO#?
-            </summary>
+                <p>
+                    Registra tus materiales reciclables
+                    indicando su tipo y peso.
+                    La aplicación calcula los puntos
+                    correspondientes.
+                </p>
 
-            <p>
-                Es un identificador generado al
-                realizar un canje. Puedes consultarlo
-                en Mis premios. En esta versión
-                académica, el código se almacena
-                localmente en el dispositivo.
-            </p>
+            </details>
 
-        </details>
+            <details>
 
-        <details>
+                <summary>
+                    ¿Cómo canjeo una recompensa?
+                </summary>
 
-            <summary>
-                ¿Funciona sin Internet?
-            </summary>
+                <p>
+                    Ingresa al catálogo de premios,
+                    selecciona una recompensa disponible
+                    y confirma el canje utilizando
+                    tus EcoPuntos.
+                </p>
 
-            <p>
-                Las funciones locales de EcoRecicla
-                utilizan SQLite. Este centro de ayuda
-                también puede funcionar sin conexión,
-                porque está almacenado dentro
-                de la aplicación.
-            </p>
+            </details>
 
-        </details>
+            <details>
 
-    </section>
+                <summary>
+                    ¿Para qué sirve el código ECO#?
+                </summary>
 
-    <!-- DIAGNÓSTICO TÉCNICO PARA EL TALLER -->
+                <p>
+                    Es un identificador generado al
+                    realizar un canje. Puedes consultarlo
+                    en Mis premios. En esta versión
+                    académica se almacena localmente
+                    en el dispositivo.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Funciona sin Internet?
+                </summary>
+
+                <p>
+                    Las funciones locales de EcoRecicla
+                    utilizan SQLite. Este centro de ayuda
+                    también funciona sin conexión porque
+                    está almacenado dentro de la aplicación.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Dónde quedan mis favoritos?
+                </summary>
+
+                <p>
+                    Se guardan mediante localStorage,
+                    un almacenamiento propio del entorno web.
+                    No requieren conexión a un servidor.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Cómo consulto mi historial?
+                </summary>
+
+                <p>
+                    Ingresa a Historial desde el menú
+                    principal para consultar tus reciclajes,
+                    puntos obtenidos y canjes realizados.
+                </p>
+
+            </details>
+
+        </section>
+
+    </div>
+
+    <!-- =====================================
+         DIAGNÓSTICO PARA EL TALLER
+         ===================================== -->
 
     <section class="tarjeta">
 
         <h2>Diagnóstico del navegador</h2>
 
         <p class="descripcion">
-            Información técnica del motor que
-            está renderizando este portal.
+            Información técnica del módulo Web 2.0
+            integrado con Android.
         </p>
 
         <div class="dato-tecnico">
 
             <strong>Entorno de ejecución</strong>
 
-            <p id="entorno">
-                Consultando...
-            </p>
+            <p id="entorno">Consultando...</p>
 
         </div>
 
@@ -544,9 +1300,7 @@
 
             <strong>Motor Chromium</strong>
 
-            <p id="motor">
-                Consultando...
-            </p>
+            <p id="motor">Consultando...</p>
 
         </div>
 
@@ -554,9 +1308,7 @@
 
             <strong>User-Agent</strong>
 
-            <p id="userAgent">
-                Consultando...
-            </p>
+            <p id="userAgent">Consultando...</p>
 
         </div>
 
@@ -564,29 +1316,69 @@
 
             <strong>Estado de conexión</strong>
 
-            <p id="conexion">
-                Consultando...
-            </p>
+            <p id="conexion">Consultando...</p>
 
         </div>
 
         <div class="dato-tecnico">
 
-            <strong>Ancho de pantalla CSS</strong>
+            <strong>Dimensiones CSS</strong>
 
-            <p id="pantalla">
-                Consultando...
-            </p>
+            <p id="pantalla">Consultando...</p>
 
         </div>
 
-        <button
-                type="button"
-                onclick="actualizarDiagnostico()">
+        <div class="dato-tecnico">
 
-            Actualizar diagnóstico
+            <strong>Orientación</strong>
 
-        </button>
+            <p id="orientacion">Consultando...</p>
+
+        </div>
+
+        <div class="dato-tecnico">
+
+            <strong>Tema visual</strong>
+
+            <p id="temaVisual">Consultando...</p>
+
+        </div>
+
+        <div class="dato-tecnico">
+
+            <strong>Persistencia localStorage</strong>
+
+            <p id="estadoStorage">Consultando...</p>
+
+        </div>
+
+        <div class="dato-tecnico">
+
+            <strong>Puente JavaScript → Kotlin</strong>
+
+            <p id="estadoBridge">Consultando...</p>
+
+        </div>
+
+        <div class="dato-tecnico">
+
+            <strong>Tiempo de inicialización</strong>
+
+            <p id="tiempoCarga">Consultando...</p>
+
+        </div>
+
+        <div class="acciones">
+
+            <button
+                    type="button"
+                    id="actualizarDiagnostico">
+
+                Actualizar diagnóstico
+
+            </button>
+
+        </div>
 
     </section>
 
@@ -598,20 +1390,601 @@
 
     <p>Recicla · Gana · Transforma</p>
 
-    <p>
-        Fundación Universitaria San Mateo
-    </p>
+    <p>Fundación Universitaria San Mateo</p>
 
-    <p>
-        Laboratorio de integración web móvil
-    </p>
+    <p>Taller aplicado N.º 3 · Web 2.0</p>
 
 </footer>
 
 <script>
 
+    "use strict";
+
     // =========================================
-    // VALIDACIÓN DE LOS CONTROLES WEB
+    // CATÁLOGO LOCAL DE TEMAS
+    // Seis elementos relacionados con el proyecto.
+    // =========================================
+
+    const temas = [
+
+        {
+            id: "reciclaje",
+            icono: "♻",
+            titulo: "Registrar reciclaje",
+            categoria: "Reciclaje",
+            descripcion:
+                "Aprende a registrar materiales, ingresar " +
+                "su peso y obtener EcoPuntos.",
+            palabras:
+                "plastico papel carton vidrio metal peso"
+        },
+
+        {
+            id: "puntos",
+            icono: "🌱",
+            titulo: "Mis EcoPuntos",
+            categoria: "EcoPuntos",
+            descripcion:
+                "Consulta tu saldo y conoce los puntos " +
+                "obtenidos por tus reciclajes.",
+            palabras:
+                "saldo puntos ganancias impacto"
+        },
+
+        {
+            id: "recompensas",
+            icono: "🎁",
+            titulo: "Catálogo de premios",
+            categoria: "Recompensas",
+            descripcion:
+                "Descubre las recompensas disponibles " +
+                "y cómo canjearlas con tus EcoPuntos.",
+            palabras:
+                "premios productos catalogo recompensas"
+        },
+
+        {
+            id: "canjes",
+            icono: "🎫",
+            titulo: "Reclamar un premio",
+            categoria: "Canjes",
+            descripcion:
+                "Consulta tus comprobantes y códigos ECO# " +
+                "para la reclamación física de premios.",
+            palabras:
+                "codigo papeleria reclamar canje entrega"
+        },
+
+        {
+            id: "historial",
+            icono: "📋",
+            titulo: "Historial de movimientos",
+            categoria: "Historial",
+            descripcion:
+                "Revisa tus registros de reciclaje " +
+                "y los canjes que has realizado.",
+            palabras:
+                "historial registros fechas movimientos"
+        },
+
+        {
+            id: "perfil",
+            icono: "👤",
+            titulo: "Mi cuenta y perfil",
+            categoria: "Cuenta",
+            descripcion:
+                "Consulta tus datos personales, estadísticas " +
+                "y opciones de sesión.",
+            palabras:
+                "usuario perfil cuenta correo sesion"
+        }
+
+    ];
+
+    // =========================================
+    // PERSISTENCIA MEDIANTE LOCALSTORAGE
+    // =========================================
+
+    const CLAVE_FAVORITOS =
+        "ecorecicla_web2_favoritos_v1";
+
+    let almacenamientoDisponible = false;
+
+    let favoritos = new Set();
+
+    let soloFavoritos = false;
+
+    function registrarEvento(evento, detalle = "") {
+
+        console.log(
+            "TALLER_WEB2 | " +
+            evento +
+            " | " +
+            detalle
+        );
+
+    }
+
+    function cargarFavoritos() {
+
+        try {
+
+            const prueba = "__eco_storage_test__";
+
+            localStorage.setItem(prueba, "1");
+            localStorage.removeItem(prueba);
+
+            almacenamientoDisponible = true;
+
+            const datos = localStorage.getItem(
+                CLAVE_FAVORITOS
+            );
+
+            const recuperados = datos
+                ? JSON.parse(datos)
+                : [];
+
+            if (Array.isArray(recuperados)) {
+
+                favoritos = new Set(
+                    recuperados.filter(id =>
+                        temas.some(tema => tema.id === id)
+                    )
+                );
+
+            }
+
+            registrarEvento(
+                "LOCALSTORAGE_RECUPERADO",
+                "Favoritos: " + favoritos.size
+            );
+
+        } catch (error) {
+
+            almacenamientoDisponible = false;
+
+            favoritos = new Set();
+
+            registrarEvento(
+                "LOCALSTORAGE_ERROR",
+                error.message
+            );
+
+        }
+
+    }
+
+    function guardarFavoritos() {
+
+        try {
+
+            localStorage.setItem(
+                CLAVE_FAVORITOS,
+                JSON.stringify([...favoritos])
+            );
+
+            almacenamientoDisponible = true;
+
+            registrarEvento(
+                "LOCALSTORAGE_GUARDADO",
+                "Favoritos: " + favoritos.size
+            );
+
+            return true;
+
+        } catch (error) {
+
+            almacenamientoDisponible = false;
+
+            registrarEvento(
+                "LOCALSTORAGE_ERROR",
+                error.message
+            );
+
+            return false;
+
+        }
+
+    }
+
+    function alternarFavorito(id) {
+
+        if (!temas.some(tema => tema.id === id)) {
+            return;
+        }
+
+        if (favoritos.has(id)) {
+
+            favoritos.delete(id);
+
+            registrarEvento(
+                "FAVORITO_ELIMINADO",
+                id
+            );
+
+        } else {
+
+            favoritos.add(id);
+
+            registrarEvento(
+                "FAVORITO_AGREGADO",
+                id
+            );
+
+        }
+
+        const guardado = guardarFavoritos();
+
+        renderizarTemas();
+
+        actualizarDiagnostico();
+
+        if (!guardado) {
+
+            mostrarResultado(
+                "resultadoBridge",
+                "El favorito se conserva temporalmente, " +
+                "pero no fue posible guardarlo.",
+                false
+            );
+
+        }
+
+    }
+
+    // =========================================
+    // FILTRADO DINÁMICO SIN RECARGAR
+    // =========================================
+
+    function normalizar(texto) {
+
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+
+    }
+
+    function obtenerResultados() {
+
+        const busqueda = normalizar(
+            document.getElementById("busqueda").value
+        );
+
+        return temas.filter(tema => {
+
+            const contenido = normalizar(
+                tema.titulo + " " +
+                tema.categoria + " " +
+                tema.descripcion + " " +
+                tema.palabras
+            );
+
+            const coincide =
+                contenido.includes(busqueda);
+
+            const cumpleFavorito =
+                !soloFavoritos ||
+                favoritos.has(tema.id);
+
+            return coincide && cumpleFavorito;
+
+        });
+
+    }
+
+    // =========================================
+    // CREACIÓN DINÁMICA DEL DOM
+    // =========================================
+
+    function crearElemento(
+        etiqueta,
+        clase,
+        contenido
+    ) {
+
+        const elemento =
+            document.createElement(etiqueta);
+
+        if (clase) {
+            elemento.className = clase;
+        }
+
+        if (contenido !== undefined) {
+            elemento.textContent = contenido;
+        }
+
+        return elemento;
+
+    }
+
+    function crearTarjeta(tema) {
+
+        const tarjeta = crearElemento(
+            "article",
+            "item-ayuda"
+        );
+
+        const encabezado = crearElemento(
+            "div",
+            "item-encabezado"
+        );
+
+        const icono = crearElemento(
+            "div",
+            "item-icono",
+            tema.icono
+        );
+
+        const titulo = crearElemento(
+            "div",
+            "item-titulo"
+        );
+
+        titulo.appendChild(
+            crearElemento("h3", "", tema.titulo)
+        );
+
+        titulo.appendChild(
+            crearElemento("span", "", tema.categoria)
+        );
+
+        const esFavorito = favoritos.has(tema.id);
+
+        const botonFavorito = crearElemento(
+            "button",
+            esFavorito
+                ? "favorito activo"
+                : "favorito",
+            esFavorito ? "★" : "☆"
+        );
+
+        botonFavorito.type = "button";
+
+        botonFavorito.setAttribute(
+            "aria-label",
+            esFavorito
+                ? "Quitar de favoritos: " + tema.titulo
+                : "Agregar a favoritos: " + tema.titulo
+        );
+
+        botonFavorito.setAttribute(
+            "aria-pressed",
+            String(esFavorito)
+        );
+
+        botonFavorito.addEventListener(
+            "click",
+            () => alternarFavorito(tema.id)
+        );
+
+        encabezado.appendChild(icono);
+        encabezado.appendChild(titulo);
+        encabezado.appendChild(botonFavorito);
+
+        tarjeta.appendChild(encabezado);
+
+        tarjeta.appendChild(
+            crearElemento(
+                "p",
+                "",
+                tema.descripcion
+            )
+        );
+
+        const botonAndroid = crearElemento(
+            "button",
+            "boton-secundario",
+            "Sincronizar con la app"
+        );
+
+        botonAndroid.type = "button";
+
+        botonAndroid.addEventListener(
+            "click",
+            () => sincronizarConAndroid(tema)
+        );
+
+        tarjeta.appendChild(botonAndroid);
+
+        return tarjeta;
+
+    }
+
+    function renderizarTemas() {
+
+        const resultados = obtenerResultados();
+
+        const lista = document.getElementById(
+            "listaAyuda"
+        );
+
+        const fragmento =
+            document.createDocumentFragment();
+
+        resultados.forEach(tema => {
+
+            fragmento.appendChild(
+                crearTarjeta(tema)
+            );
+
+        });
+
+        // Actualización parcial del DOM.
+        // No se recarga el documento HTML.
+
+        lista.replaceChildren(fragmento);
+
+        document.getElementById(
+            "totalResultados"
+        ).textContent = resultados.length;
+
+        document.getElementById(
+            "totalFavoritos"
+        ).textContent = favoritos.size;
+
+        document.getElementById(
+            "sinResultados"
+        ).hidden = resultados.length !== 0;
+
+    }
+
+    function cambiarFiltro(favoritosActivos) {
+
+        soloFavoritos = favoritosActivos;
+
+        const todos = document.getElementById(
+            "filtroTodos"
+        );
+
+        const favoritosBoton = document.getElementById(
+            "filtroFavoritos"
+        );
+
+        todos.className = soloFavoritos
+            ? "filtro-inactivo"
+            : "filtro-activo";
+
+        favoritosBoton.className = soloFavoritos
+            ? "filtro-activo"
+            : "filtro-inactivo";
+
+        todos.setAttribute(
+            "aria-pressed",
+            String(!soloFavoritos)
+        );
+
+        favoritosBoton.setAttribute(
+            "aria-pressed",
+            String(soloFavoritos)
+        );
+
+        renderizarTemas();
+
+        registrarEvento(
+            "FILTRO_CAMBIADO",
+            soloFavoritos ? "Favoritos" : "Todos"
+        );
+
+    }
+
+    // =========================================
+    // PUENTE JAVASCRIPT → KOTLIN
+    // =========================================
+
+    function puenteDisponible() {
+
+        return typeof window.AndroidBridge !== "undefined"
+            && typeof window.AndroidBridge
+                .notificarSeleccion === "function";
+
+    }
+
+    function sincronizarConAndroid(tema) {
+
+        registrarEvento(
+            "SELECCION_WEB",
+            tema.titulo
+        );
+
+        if (!puenteDisponible()) {
+
+            mostrarResultado(
+                "resultadoBridge",
+                "El puente Android todavía no está disponible.",
+                false
+            );
+
+            registrarEvento(
+                "BRIDGE_NO_DISPONIBLE",
+                tema.id
+            );
+
+            return;
+
+        }
+
+        try {
+
+            // Método que implementaremos en Kotlin
+            // mediante @JavascriptInterface.
+
+            window.AndroidBridge.notificarSeleccion(
+                tema.titulo
+            );
+
+            mostrarResultado(
+                "resultadoBridge",
+                "Selección enviada a Android: " +
+                tema.titulo,
+                true
+            );
+
+            registrarEvento(
+                "BRIDGE_ENVIO",
+                tema.titulo
+            );
+
+        } catch (error) {
+
+            mostrarResultado(
+                "resultadoBridge",
+                "No fue posible comunicar la selección.",
+                false
+            );
+
+            registrarEvento(
+                "BRIDGE_ERROR",
+                error.message
+            );
+
+        }
+
+    }
+
+    // Función disponible para recibir una
+    // confirmación desde Kotlin con evaluateJavascript.
+
+    window.confirmarDesdeAndroid = function(mensaje) {
+
+        mostrarResultado(
+            "resultadoBridge",
+            String(mensaje),
+            true
+        );
+
+        registrarEvento(
+            "CONFIRMACION_ANDROID",
+            "Respuesta nativa recibida"
+        );
+
+    };
+
+    // =========================================
+    // RETROALIMENTACIÓN VISUAL
+    // =========================================
+
+    function mostrarResultado(id, mensaje, exitoso) {
+
+        const resultado =
+            document.getElementById(id);
+
+        resultado.hidden = false;
+
+        resultado.className = exitoso
+            ? "resultado exito"
+            : "resultado error";
+
+        // textContent evita interpretar código HTML
+        // introducido por el usuario.
+
+        resultado.textContent = mensaje;
+
+    }
+
+    // =========================================
+    // FORMULARIO DE AYUDA
     // =========================================
 
     const formulario =
@@ -621,116 +1994,100 @@
         "submit",
         function(evento) {
 
-            // Evitar que la página se recargue.
             evento.preventDefault();
 
             const consulta =
                 document.getElementById("consulta")
-                .value.trim();
+                    .value.trim();
 
             const categoria =
                 document.getElementById("categoria")
-                .value;
+                    .value;
 
             const confirmar =
                 document.getElementById("confirmar")
-                .checked;
-
-            // Validar campo de texto.
+                    .checked;
 
             if (consulta === "") {
 
                 mostrarResultado(
+                    "resultado",
                     "Escribe una consulta para continuar.",
                     false
                 );
 
                 return;
-            }
 
-            // Validar lista desplegable.
+            }
 
             if (categoria === "") {
 
                 mostrarResultado(
+                    "resultado",
                     "Selecciona una categoría de ayuda.",
                     false
                 );
 
                 return;
-            }
 
-            // Validar casilla de verificación.
+            }
 
             if (!confirmar) {
 
                 mostrarResultado(
+                    "resultado",
                     "Debes confirmar la información.",
                     false
                 );
 
                 return;
-            }
 
-            // Respuestas informativas locales.
+            }
 
             const respuestas = {
 
-                "Reciclaje":
-                    "Ingresa a Reciclar, selecciona el material e indica su peso.",
+                Reciclaje:
+                    "Ingresa a Reciclar, selecciona " +
+                    "el material e indica su peso.",
 
-                "EcoPuntos":
-                    "Consulta tu saldo actualizado desde el inicio de EcoRecicla.",
+                EcoPuntos:
+                    "Consulta tu saldo desde el inicio " +
+                    "de EcoRecicla.",
 
-                "Recompensas":
-                    "Ingresa a Premios para consultar las recompensas disponibles.",
+                Recompensas:
+                    "Ingresa a Premios para consultar " +
+                    "las recompensas disponibles.",
 
-                "Canjes":
-                    "Consulta Mis premios para visualizar tus comprobantes y códigos ECO#.",
+                Canjes:
+                    "Consulta Mis premios para visualizar " +
+                    "tus comprobantes y códigos ECO#.",
 
-                "Cuenta":
-                    "Ingresa a Perfil para consultar la información de tu cuenta.",
+                Cuenta:
+                    "Ingresa a Perfil para consultar " +
+                    "la información de tu cuenta.",
 
-                "Soporte":
-                    "Verifica la configuración de la aplicación y consulta las preguntas frecuentes."
+                Soporte:
+                    "Consulta las preguntas frecuentes " +
+                    "y verifica la configuración."
+
             };
 
-            const mensaje =
+            mostrarResultado(
+                "resultado",
                 "✓ Consulta procesada correctamente. " +
-                "Categoría: " + categoria + ". " +
                 respuestas[categoria] +
-                " Esta respuesta es local; no se ha enviado información a un servidor.";
+                " Esta respuesta es local; no se ha " +
+                "enviado información a un servidor.",
+                true
+            );
 
-            mostrarResultado(mensaje, true);
-
-            console.log(
-                "ECORECICLA_WEB: Consulta procesada"
+            registrarEvento(
+                "CONSULTA_PROCESADA",
+                categoria
             );
 
         }
     );
-
-    // =========================================
-    // RETROALIMENTACIÓN VISUAL
-    // =========================================
-
-    function mostrarResultado(mensaje, exitoso) {
-
-        const resultado =
-            document.getElementById("resultado");
-
-        resultado.style.display = "block";
-
-        resultado.className =
-            exitoso
-                ? "resultado exito"
-                : "resultado error";
-
-        // textContent evita interpretar HTML
-        // introducido por el usuario.
-
-        resultado.textContent = mensaje;
-    }
 
     function limpiarFormulario() {
 
@@ -739,14 +2096,18 @@
         const resultado =
             document.getElementById("resultado");
 
-        resultado.style.display = "none";
-
+        resultado.hidden = true;
         resultado.textContent = "";
+
     }
 
     // =========================================
-    // IDENTIFICACIÓN DEL MOTOR WEB
+    // DIAGNÓSTICO TÉCNICO
     // =========================================
+
+    const preferenciaOscura = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    );
 
     function actualizarDiagnostico() {
 
@@ -756,10 +2117,7 @@
             "userAgent"
         ).textContent = agente;
 
-        // Identificación orientativa de WebView.
-
-        const esWebView =
-            /\bwv\b/i.test(agente);
+        const esWebView = /\bwv\b/i.test(agente);
 
         document.getElementById(
             "entorno"
@@ -767,18 +2125,17 @@
             ? "Android WebView"
             : "Navegador web u otro entorno";
 
-        // Obtener la versión declarada de Chromium.
-
-        const version =
-            agente.match(/Chrome\/([\d.]+)/);
+        const version = agente.match(
+            /Chrome\/([\d.]+)/
+        );
 
         document.getElementById(
             "motor"
         ).textContent = version
             ? "Chromium " + version[1]
-            : "No identificado mediante User-Agent";
+            : "No identificado";
 
-        // navigator.onLine es un indicador,
+        // navigator.onLine es un indicador de red,
         // no garantiza acceso real a Internet.
 
         document.getElementById(
@@ -790,14 +2147,94 @@
         document.getElementById(
             "pantalla"
         ).textContent =
-            window.innerWidth + " píxeles CSS";
+            window.innerWidth + " × " +
+            window.innerHeight + " píxeles CSS";
 
-        console.log(
-            "ECORECICLA_WEB: User-Agent: " + agente
-        );
+        document.getElementById(
+            "orientacion"
+        ).textContent = window.matchMedia(
+            "(orientation: landscape)"
+        ).matches
+            ? "Horizontal"
+            : "Vertical";
+
+        document.getElementById(
+            "temaVisual"
+        ).textContent = preferenciaOscura.matches
+            ? "Modo oscuro"
+            : "Modo claro";
+
+        document.getElementById(
+            "estadoStorage"
+        ).textContent = almacenamientoDisponible
+            ? "Activo · " + favoritos.size +
+              " favoritos guardados"
+            : "Almacenamiento no disponible";
+
+        document.getElementById(
+            "estadoBridge"
+        ).textContent = puenteDisponible()
+            ? "AndroidBridge disponible"
+            : "AndroidBridge no disponible";
+
     }
 
-    // Actualizar ante cambios de conexión.
+    // =========================================
+    // EVENTOS DE INTERACCIÓN
+    // =========================================
+
+    document.getElementById(
+        "busqueda"
+    ).addEventListener("input", function() {
+
+        renderizarTemas();
+
+        registrarEvento(
+            "BUSQUEDA_DINAMICA",
+            "Resultados: " +
+            obtenerResultados().length
+        );
+
+    });
+
+    document.getElementById(
+        "filtroTodos"
+    ).addEventListener("click", function() {
+
+        cambiarFiltro(false);
+
+    });
+
+    document.getElementById(
+        "filtroFavoritos"
+    ).addEventListener("click", function() {
+
+        cambiarFiltro(true);
+
+    });
+
+    document.getElementById(
+        "limpiarConsulta"
+    ).addEventListener(
+        "click",
+        limpiarFormulario
+    );
+
+    document.getElementById(
+        "actualizarDiagnostico"
+    ).addEventListener("click", function() {
+
+        actualizarDiagnostico();
+
+        registrarEvento(
+            "DIAGNOSTICO_ACTUALIZADO",
+            "localStorage: " +
+            almacenamientoDisponible +
+            " | Bridge: " +
+            puenteDisponible()
+        );
+
+    });
 
     window.addEventListener(
         "online",
@@ -814,12 +2251,50 @@
         actualizarDiagnostico
     );
 
-    // Ejecutar diagnóstico al iniciar el portal.
+    preferenciaOscura.addEventListener(
+        "change",
+        function() {
+
+            actualizarDiagnostico();
+
+            registrarEvento(
+                "CAMBIO_TEMA",
+                preferenciaOscura.matches
+                    ? "Oscuro"
+                    : "Claro"
+            );
+
+        }
+    );
+
+    // =========================================
+    // INICIALIZACIÓN DEL PORTAL WEB 2.0
+    // =========================================
+
+    const inicio = performance.now();
+
+    cargarFavoritos();
+
+    renderizarTemas();
 
     actualizarDiagnostico();
+
+    const duracion = (
+        performance.now() - inicio
+    ).toFixed(2);
+
+    document.getElementById(
+        "tiempoCarga"
+    ).textContent = duracion + " ms";
+
+    registrarEvento(
+        "PORTAL_INICIALIZADO",
+        "Tiempo JS: " + duracion + " ms" +
+        " | Favoritos: " + favoritos.size +
+        " | Bridge: " + puenteDisponible()
+    );
 
 </script>
 
 </body>
-
 </html>
