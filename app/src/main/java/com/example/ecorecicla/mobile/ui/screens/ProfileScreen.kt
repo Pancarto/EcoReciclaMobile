@@ -1,4 +1,4 @@
-﻿package com.example.ecorecicla.mobile.ui.screens
+package com.example.ecorecicla.mobile.ui.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -130,7 +130,8 @@ fun ProfileScreen(
     onRecyclingClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {},
     onPortalWebClick: () -> Unit = {},
-    onCentroDatosClick: () -> Unit = {}
+    onCentroDatosClick: () -> Unit = {},
+    onWapSimulatorClick: () -> Unit = {}
 ) {
 
     val context = LocalContext.current
@@ -432,6 +433,16 @@ fun ProfileScreen(
                         titulo = "Centro de datos",
                         descripcion = "Consultar fuentes JSON y XML",
                         onClick = onCentroDatosClick
+                    )
+
+                    HorizontalDivider(color = PBorde)
+
+                    // Laboratorio WAP y WML.
+                    OpcionPerfil(
+                        icono = "WAP",
+                        titulo = "Simulador WAP",
+                        descripcion = "Explorar tecnologias WML y XHTML-MP",
+                        onClick = onWapSimulatorClick
                     )
 
                     HorizontalDivider(color = PBorde)

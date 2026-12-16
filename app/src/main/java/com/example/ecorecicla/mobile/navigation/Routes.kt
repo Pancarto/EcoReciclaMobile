@@ -1,4 +1,4 @@
-﻿package com.example.ecorecicla.mobile.navigation
+package com.example.ecorecicla.mobile.navigation
 
 // ======================================================
 // ECORECICLA MOBILE
@@ -10,7 +10,6 @@ sealed class Routes(val route: String) {
 
     // Autenticación.
     object Login : Routes("login")
-
     object Register : Routes("register")
 
     // Dashboard principal.
@@ -25,18 +24,18 @@ sealed class Routes(val route: String) {
     // Historial de movimientos.
     object History : Routes("history")
 
-    // Premios adquiridos y códigos de reclamación.
+    // Premios adquiridos.
     object MyRewards : Routes("my_rewards")
 
-    // Perfil independiente del usuario.
+    // Perfil independiente.
     object Profile : Routes("profile")
 
-    // ==================================================
-    // MÓDULO WEB - LABORATORIO UNIDAD 3
-    // ==================================================
-
-    // Centro de ayuda mediante AndroidView y WebView.
+    // Módulo Web.
     object PortalWeb : Routes("portal_web")
 
+    // Centro de datos JSON y XML.
     object CentroDatos : Routes("centro_datos")
+
+    // Laboratorio WAP y WML.
+    object WapSimulator : Routes("wap_simulator")
 }

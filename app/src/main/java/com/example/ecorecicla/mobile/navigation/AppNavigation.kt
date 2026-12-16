@@ -1,4 +1,6 @@
-﻿package com.example.ecorecicla.mobile.navigation
+package com.example.ecorecicla.mobile.navigation
+
+import com.example.ecorecicla.mobile.ui.screens.WapSimulatorScreen
 
 import android.app.Application
 import android.content.Context
@@ -1029,8 +1031,11 @@ fun AppNavigation() {
                                         )
                                     },
                                     onCentroDatosClick = {
-                                        navegar(Routes.CentroDatos.route)
-                                    }
+    navegar(Routes.CentroDatos.route)
+},
+onWapSimulatorClick = {
+    navegar(Routes.WapSimulator.route)
+}
                                 )
                             }
                         }
@@ -1041,7 +1046,33 @@ fun AppNavigation() {
                 // NUEVO MÓDULO WEB
                 // ======================================
 
-                composable(Routes.CentroDatos.route) {
+                // Laboratorio WAP y WML.
+composable(Routes.WapSimulator.route) {
+
+    if (usuario != null) {
+
+        WapSimulatorScreen(
+            onBackClick = {
+                if (!navController.popBackStack()) {
+                    navegarPestana(EcoTab.PERFIL)
+                }
+            }
+        )
+
+    } else {
+
+        LaunchedEffect(Unit) {
+            navController.navigate(Routes.Login.route) {
+                popUpTo(0) {
+                    inclusive = true
+                }
+                launchSingleTop = true
+            }
+        }
+    }
+}
+
+composable(Routes.CentroDatos.route) {
 
                     if (usuario != null) {
 
