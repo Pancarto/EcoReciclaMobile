@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recompensas>
+    <recompensa>
+        <id>1</id>
+        <nombre>Cuaderno ecológico</nombre>
+        <estado>ACTIVO</estado>
+        <puntos>200</puntos>
+    </recompensa>
+
+    <recompensa>
+        <id>2</id>
+        <nombre>Bolsa reutilizable</nombre>
+        <estado>ACTIVO</estado>
+        <puntos>300</puntos>
+    </recompensa>
+
+    <recompensa>
+        <id>3</id>
+        <nombre>Botella reutilizable</nombre>
+        <estado>INACTIVO</estado>
+        <puntos>500</puntos>
+    </recompensa>
+</recompensas>
