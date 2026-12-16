@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- EcoRecicla Mobile - Solicitud SOAP 1.1 -->
+<!-- Contrato academico de interoperabilidad SOA -->
+
+<soap:Envelope
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:eco="urn:ecorecicla:recompensas">
+
+    <!-- Identificador de sesion de prueba -->
+    <soap:Header>
+        <eco:Sesion>
+            <eco:token>DEMO-ECORECICLA-001</eco:token>
+        </eco:Sesion>
+    </soap:Header>
+
+    <!-- Operacion de consulta de recompensas -->
+    <soap:Body>
+        <eco:ConsultarRecompensasRequest>
+            <eco:estado>ACTIVO</eco:estado>
+            <eco:orden>ALFABETICO_ASC</eco:orden>
+        </eco:ConsultarRecompensasRequest>
+    </soap:Body>
+
+</soap:Envelope>
