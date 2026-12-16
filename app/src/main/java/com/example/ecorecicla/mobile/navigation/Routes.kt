@@ -1,4 +1,4 @@
-package com.example.ecorecicla.mobile.navigation
+﻿package com.example.ecorecicla.mobile.navigation
 
 // ======================================================
 // ECORECICLA MOBILE
@@ -37,4 +37,6 @@ sealed class Routes(val route: String) {
 
     // Centro de ayuda mediante AndroidView y WebView.
     object PortalWeb : Routes("portal_web")
+
+    object CentroDatos : Routes("centro_datos")
 }

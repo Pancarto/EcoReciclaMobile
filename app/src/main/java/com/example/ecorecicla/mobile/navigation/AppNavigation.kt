@@ -1,4 +1,4 @@
-package com.example.ecorecicla.mobile.navigation
+﻿package com.example.ecorecicla.mobile.navigation
 
 import android.app.Application
 import android.content.Context
@@ -1027,6 +1027,9 @@ fun AppNavigation() {
                                         navegar(
                                             Routes.PortalWeb.route
                                         )
+                                    },
+                                    onCentroDatosClick = {
+                                        navegar(Routes.CentroDatos.route)
                                     }
                                 )
                             }
@@ -1037,6 +1040,31 @@ fun AppNavigation() {
                 // ======================================
                 // NUEVO MÓDULO WEB
                 // ======================================
+
+                composable(Routes.CentroDatos.route) {
+
+                    if (usuario != null) {
+
+                        CentroDatosScreen(
+                            onBackClick = {
+                                if (!navController.popBackStack()) {
+                                    navegarPestana(EcoTab.PERFIL)
+                                }
+                            }
+                        )
+
+                    } else {
+
+                        LaunchedEffect(Unit) {
+                            navController.navigate(Routes.Login.route) {
+                                popUpTo(navController.graph.id) {
+                                    inclusive = true
+                                }
+                                launchSingleTop = true
+                            }
+                        }
+                    }
+                }
 
                 composable(Routes.PortalWeb.route) {
 

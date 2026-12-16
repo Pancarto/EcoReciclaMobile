@@ -1,4 +1,4 @@
-package com.example.ecorecicla.mobile.ui.screens
+﻿package com.example.ecorecicla.mobile.ui.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -129,7 +129,8 @@ fun ProfileScreen(
     onRewardsClick: () -> Unit = {},
     onRecyclingClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {},
-    onPortalWebClick: () -> Unit = {}
+    onPortalWebClick: () -> Unit = {},
+    onCentroDatosClick: () -> Unit = {}
 ) {
 
     val context = LocalContext.current
@@ -422,6 +423,15 @@ fun ProfileScreen(
                         titulo = "Centro de ayuda",
                         descripcion = "Abrir portal integrado",
                         onClick = onPortalWebClick
+                    )
+
+                    HorizontalDivider(color = PBorde)
+
+                    OpcionPerfil(
+                        icono = "📊",
+                        titulo = "Centro de datos",
+                        descripcion = "Consultar fuentes JSON y XML",
+                        onClick = onCentroDatosClick
                     )
 
                     HorizontalDivider(color = PBorde)
@@ -1285,3 +1295,4 @@ private fun FilaAcercaDe(
 // FIN DEL ARCHIVO
 // ECORECICLA MOBILE
 // ======================================================
+
