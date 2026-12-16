@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN"
+"http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+    <card id="card1" title="Iniciar reciclaje">
+        <p>Bienvenido a EcoRecicla San Mateo.</p>
+        <p>Transforma tus residuos en recompensas.</p>
+        <do type="accept" label="Continuar">
+            <go href="#card2"/>
+        </do>
+    </card>
+
+    <card id="card2" title="Material reciclable">
+        <p>Material: Plastico.</p>
+        <p>Peso: 1 kg.</p>
+        <do type="accept" label="Consultar resumen">
+            <go href="#card3"/>
+        </do>
+    </card>
+
+    <card id="card3" title="Resumen del reciclaje">
+        <p>Material: Plastico. Peso: 1 kg.</p>
+        <p>Recompensa estimada: 100 puntos.</p>
+        <do type="accept" label="Volver al inicio">
+            <go href="#card1"/>
+        </do>
+    </card>
+</wml>
